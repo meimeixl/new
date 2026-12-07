@@ -25,7 +25,8 @@ export function SpeakButton({
   label,
 }: Props) {
   const [tip, setTip] = useState<string | null>(null)
-  const display = label ?? (compact ? '听' : '听发音')
+  const [playing, setPlaying] = useState(false)
+  const display = playing ? (compact ? '…' : '播放中') : label ?? (compact ? '听' : '听发音')
   const trimmed = text.trim()
   if (!trimmed) return null
 
@@ -36,7 +37,12 @@ export function SpeakButton({
     }
     setTip(null)
     const status = await speakZh(trimmed)
-    if (status === 'ok' || status === 'empty') return
+    if (status === 'ok') {
+      setPlaying(true)
+      window.setTimeout(() => setPlaying(false), 900)
+      return
+    }
+    if (status === 'empty') return
     setTip(STATUS_TIP[status])
     window.setTimeout(() => setTip(null), 3200)
   }
@@ -45,7 +51,7 @@ export function SpeakButton({
     <span className={`speak-wrap ${compact ? 'speak-wrap-compact' : ''} ${className}`.trim()}>
       <button
         type="button"
-        className={`btn speak-btn ${compact ? 'speak-btn-compact' : ''}`}
+        className={`btn speak-btn ${compact ? 'speak-btn-compact' : ''} ${playing ? 'playing' : ''}`.trim()}
         aria-label={`听发音：${trimmed}`}
         title={canSpeak() ? `听「${trimmed}」` : '本设备可能不支持读音'}
         onClick={onSpeak}

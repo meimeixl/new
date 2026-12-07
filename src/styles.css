@@ -596,6 +596,11 @@ button {
   box-shadow: 0 3px 0 rgba(192, 120, 32, 0.18);
 }
 
+.speak-btn.playing {
+  background: #ffe0a8;
+  border-color: rgba(192, 120, 32, 0.55);
+}
+
 .speak-btn-compact {
   min-height: 44px;
   min-width: 44px;
@@ -627,15 +632,29 @@ button {
 
 .speakable-item {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: 8px;
-}
-
-.speakable-item.choice-row {
   min-width: 0;
 }
 
-.speakable-item .choice,
+.speakable-item.choice-row {
+  position: relative;
+  display: block;
+}
+
+.speakable-item.choice-row .choice {
+  width: 100%;
+  padding-right: 64px;
+}
+
+.speakable-item.choice-row .speak-wrap {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
 .speakable-item .drag-token,
 .speakable-item .drag-slot {
   flex: 1;
