@@ -24,7 +24,7 @@ export function MuteButton({ compact = false, className = '' }: Props) {
         void toggleMuted().then(setMutedState)
       }}
     >
-      {muted ? (compact ? '🔇 静音' : '🔇 已静音') : compact ? '🔊 声音' : '🔊 声音开'}
+      {muted ? '🔇 已静音' : '🔊 声音开'}
     </button>
   )
 }
