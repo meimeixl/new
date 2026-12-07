@@ -360,15 +360,15 @@ button {
 .runway {
   position: relative;
   width: 92%;
-  min-height: 150px;
+  min-height: 168px;
   margin: 18px auto 10px;
 }
 
 .runway-line {
   position: absolute;
-  left: 0;
-  right: 48px;
-  top: 58%;
+  left: 8px;
+  right: 108px;
+  top: 52%;
   height: 10px;
   border-radius: 999px;
   background: rgba(31, 42, 36, 0.12);
@@ -384,9 +384,9 @@ button {
 
 .runway-dots {
   position: absolute;
-  left: 0;
-  right: 48px;
-  top: calc(58% - 5px);
+  left: 8px;
+  right: 108px;
+  top: calc(52% + 18px);
   display: flex;
   justify-content: space-between;
   pointer-events: none;
@@ -419,9 +419,10 @@ button {
 
 .avatar-run.on-runway {
   position: absolute;
-  bottom: 42px;
+  bottom: 54px;
   z-index: 2;
   line-height: 1;
+  max-width: calc(100% - 120px);
 }
 
 .obstacle-visual {
