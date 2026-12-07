@@ -6,12 +6,15 @@
 
 ## 本地试玩
 
+先拉最新 `main`，再装依赖并启动（**保持该终端不关**）：
+
 ```bash
+git pull origin main
 npm install
 npm run dev
 ```
 
-浏览器打开终端提示的地址（默认 `http://127.0.0.1:5180`）。
+浏览器打开终端打印的地址，固定为 **`http://127.0.0.1:5180/`**（`strictPort: true`，占用则启动失败，不会悄悄换端口）。
 
 生产构建：
 
@@ -19,6 +22,15 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+### 打不开 / Error Code -102（连接失败）
+
+1. 确认已 `git pull`，且 `vite.config.ts` 里是 `port: 5180`。
+2. 确认本机正在跑 `npm run dev`，终端应出现 `Local: http://127.0.0.1:5180/`。
+3. 若报端口占用：结束旧进程后重开，例如  
+   `lsof -iTCP:5180 -sTCP:LISTEN` → `kill <PID>`，或 macOS：`kill $(lsof -t -iTCP:5180 -sTCP:LISTEN)`。
+4. 用 `curl -I http://127.0.0.1:5180/` 应返回 `200`；否则服务未监听。
+5. 必须在**跑 dev 的同一台机器**的浏览器打开 `127.0.0.1`（云 VM 上的服务，本机浏览器访问会 -102）。
 
 ## 怎么玩
 
