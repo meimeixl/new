@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { formatSourceLine } from '../data/continents'
 import type { Continent, Level, Obstacle } from '../data/types'
 import { outfitById } from '../lib/save'
 
@@ -6,6 +7,7 @@ interface ClearResult {
   mistakes: number
   comboMax: number
   gemsEarned: number
+  missedIds: string[]
 }
 
 interface Props {
@@ -15,24 +17,49 @@ interface Props {
   onExit: () => void
   onClear: (result: ClearResult) => void
   onFail: (missed: string[]) => void
+  onMiss?: (obstacleId: string) => void
 }
 
 type Phase = 'intro' | 'play' | 'fail'
 
-function obstacleEmoji(kind: Obstacle['kind'], subject: string) {
+function obstacleEmoji(kind: Obstacle['kind'], subject: string, isReview: boolean) {
+  if (isReview) return '👹'
   if (kind === 'door') return subject === 'english' ? '🧰' : '🚪'
   if (kind === 'bridge') return '🌉'
   return '👾'
 }
 
-function actionVerb(kind: Obstacle['kind']) {
+function actionVerb(kind: Obstacle['kind'], format?: Obstacle['format']) {
+  if (format === 'drag') return '拖组'
   if (kind === 'door') return '开门'
   if (kind === 'bridge') return '修桥'
   return '打怪'
 }
 
-export function LevelPlay({ continent, level, outfitId, onExit, onClear, onFail }: Props) {
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr]
+  for (let i = a.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+function dragAnswerParts(answer: string) {
+  return answer.split('|')
+}
+
+export function LevelPlay({
+  continent,
+  level,
+  outfitId,
+  onExit,
+  onClear,
+  onFail,
+  onMiss,
+}: Props) {
   const outfit = outfitById(outfitId)
+  const isReview = level.kind === 'review'
   const [phase, setPhase] = useState<Phase>('intro')
   const [index, setIndex] = useState(0)
   const [hearts, setHearts] = useState(3)
@@ -46,12 +73,16 @@ export function LevelPlay({ continent, level, outfitId, onExit, onClear, onFail 
   const [floatPts, setFloatPts] = useState<number | null>(null)
   const [picked, setPicked] = useState<string | null>(null)
   const [locked, setLocked] = useState(false)
+  const [slots, setSlots] = useState<(string | null)[]>([])
+  const [bank, setBank] = useState<string[]>([])
 
   const obstacle = level.obstacles[index]
+  const isDrag = obstacle?.format === 'drag'
   const progress = useMemo(
     () => `${Math.min(index + 1, level.obstacles.length)} / ${level.obstacles.length}`,
     [index, level.obstacles.length],
   )
+  const sourceLine = formatSourceLine(level)
 
   useEffect(() => {
     if (phase !== 'intro') return
@@ -65,42 +96,59 @@ export function LevelPlay({ continent, level, outfitId, onExit, onClear, onFail 
     return () => window.clearTimeout(t)
   }, [feedback])
 
-  function finishWin(nextMistakes: number, nextComboMax: number) {
-    const mult = nextComboMax >= 3 ? 1.5 : 1
-    const gemsEarned = Math.round(level.baseGems * mult)
-    onClear({ mistakes: nextMistakes, comboMax: nextComboMax, gemsEarned })
-  }
-
-  function answer(choice: string) {
-    if (!obstacle || locked || phase !== 'play') return
-    setLocked(true)
-    setPicked(choice)
-    const correct = choice === obstacle.answer
-
-    if (correct) {
-      setFeedback('good')
-      const nextCombo = combo + 1
-      setCombo(nextCombo)
-      setComboMax((m) => Math.max(m, nextCombo))
-      const pts = 10 + (nextCombo >= 3 ? 10 : 0)
-      setFloatPts(pts)
-      setClearedAnim(true)
-
-      window.setTimeout(() => {
-        setFloatPts(null)
-        setClearedAnim(false)
-        setPicked(null)
-        setLocked(false)
-        const next = index + 1
-        if (next >= level.obstacles.length) {
-          finishWin(mistakes, Math.max(comboMax, nextCombo))
-        } else {
-          setIndex(next)
-        }
-      }, 520)
+  useEffect(() => {
+    if (!obstacle || obstacle.format !== 'drag') {
+      setSlots([])
+      setBank([])
       return
     }
+    const parts = dragAnswerParts(obstacle.answer)
+    setSlots(Array.from({ length: parts.length }, () => null))
+    setBank(shuffle(obstacle.choices))
+  }, [obstacle])
 
+  function finishWin(nextMistakes: number, nextComboMax: number, nextMissed: string[]) {
+    const mult = nextComboMax >= 3 ? 1.5 : 1
+    const reviewBonus = isReview ? 1.25 : 1
+    const gemsEarned = Math.round(level.baseGems * mult * reviewBonus)
+    onClear({
+      mistakes: nextMistakes,
+      comboMax: nextComboMax,
+      gemsEarned,
+      missedIds: nextMissed,
+    })
+  }
+
+  function markWrong(obstacleId: string) {
+    setMissed((m) => [...m, obstacleId])
+    onMiss?.(obstacleId)
+  }
+
+  function handleCorrect(nextComboBase: number) {
+    setFeedback('good')
+    const nextCombo = nextComboBase + 1
+    setCombo(nextCombo)
+    setComboMax((m) => Math.max(m, nextCombo))
+    const pts = 10 + (nextCombo >= 3 ? 10 : 0) + (isReview ? 5 : 0)
+    setFloatPts(pts)
+    setClearedAnim(true)
+
+    window.setTimeout(() => {
+      setFloatPts(null)
+      setClearedAnim(false)
+      setPicked(null)
+      setLocked(false)
+      const next = index + 1
+      if (next >= level.obstacles.length) {
+        finishWin(mistakes, Math.max(comboMax, nextCombo), missed)
+      } else {
+        setIndex(next)
+      }
+    }, 520)
+  }
+
+  function handleIncorrect() {
+    if (!obstacle) return
     setFeedback('bad')
     setShake(true)
     const nextHearts = hearts - 1
@@ -108,12 +156,17 @@ export function LevelPlay({ continent, level, outfitId, onExit, onClear, onFail 
     setHearts(nextHearts)
     setMistakes(nextMistakes)
     setCombo(0)
-    setMissed((m) => [...m, obstacle.id])
+    markWrong(obstacle.id)
 
     window.setTimeout(() => {
       setShake(false)
       setPicked(null)
       setLocked(false)
+      if (isDrag) {
+        const parts = dragAnswerParts(obstacle.answer)
+        setSlots(Array.from({ length: parts.length }, () => null))
+        setBank(shuffle(obstacle.choices))
+      }
       if (nextHearts <= 0) {
         setPhase('fail')
         onFail([...missed, obstacle.id])
@@ -121,12 +174,56 @@ export function LevelPlay({ continent, level, outfitId, onExit, onClear, onFail 
     }, 450)
   }
 
+  function answer(choice: string) {
+    if (!obstacle || locked || phase !== 'play' || isDrag) return
+    setLocked(true)
+    setPicked(choice)
+    if (choice === obstacle.answer) {
+      handleCorrect(combo)
+      return
+    }
+    handleIncorrect()
+  }
+
+  function placeToken(token: string, bankIndex: number) {
+    if (!obstacle || locked || phase !== 'play' || !isDrag) return
+    const emptyIdx = slots.findIndex((s) => s === null)
+    if (emptyIdx < 0) return
+    const nextSlots = [...slots]
+    nextSlots[emptyIdx] = token
+    const nextBank = bank.filter((_, i) => i !== bankIndex)
+    setSlots(nextSlots)
+    setBank(nextBank)
+
+    if (nextSlots.every((s) => s !== null)) {
+      setLocked(true)
+      const joined = nextSlots.join('|')
+      if (joined === obstacle.answer) {
+        handleCorrect(combo)
+      } else {
+        handleIncorrect()
+      }
+    }
+  }
+
+  function clearSlot(slotIndex: number) {
+    if (locked || phase !== 'play' || !isDrag) return
+    const token = slots[slotIndex]
+    if (!token) return
+    const nextSlots = [...slots]
+    nextSlots[slotIndex] = null
+    setSlots(nextSlots)
+    setBank((b) => [...b, token])
+  }
+
   if (phase === 'intro') {
     return (
       <div className="panel intro-banner">
         <h1>{level.title}</h1>
         <p style={{ fontSize: '1.2rem', fontWeight: 700 }}>{level.goal}</p>
-        <p className="muted">准备……用知识{actionVerb(obstacle?.kind ?? 'door')}！</p>
+        {isReview && <p className="review-tag">支线 · 奖励更高 · 不挡主线</p>}
+        {sourceLine && <p className="source-line">{sourceLine}</p>}
+        <p className="muted">准备……用知识{actionVerb(obstacle?.kind ?? 'door', obstacle?.format)}！</p>
       </div>
     )
   }
@@ -164,7 +261,6 @@ export function LevelPlay({ continent, level, outfitId, onExit, onClear, onFail 
 
   const total = level.obstacles.length
   const clearedCount = index
-  // Fill and avatar stay left of the obstacle; last question keeps room to "rush the door".
   const fillPct = total === 0 ? 0 : (clearedCount / total) * 100
   const avatarPct = total === 0 ? 0 : Math.min(78, (clearedCount / total) * 78)
 
@@ -178,7 +274,7 @@ export function LevelPlay({ continent, level, outfitId, onExit, onClear, onFail 
           {'❤️'.repeat(hearts)}
           {'🖤'.repeat(3 - hearts)}
         </div>
-        <div className="chip">障碍 {progress}</div>
+        <div className="chip">{isReview ? '复习怪' : '障碍'} {progress}</div>
       </div>
 
       <div className={`scene ${continent.id}`}>
@@ -210,28 +306,71 @@ export function LevelPlay({ continent, level, outfitId, onExit, onClear, onFail 
               feedback === 'good' ? 'pulse-win' : ''
             }`}
           >
-            {obstacleEmoji(obstacle.kind, continent.id)}
+            {obstacleEmoji(obstacle.kind, continent.id, isReview)}
           </div>
         </div>
       </div>
 
       <div className="panel prompt-box">
         <div className="combo">{combo >= 2 ? `连击 ×${combo}${combo >= 3 ? ' 火焰加成！' : ''}` : ' '}</div>
+        {sourceLine && <p className="source-line compact">{sourceLine}</p>}
         <h2>
-          {actionVerb(obstacle.kind)}：{obstacle.prompt}
+          {actionVerb(obstacle.kind, obstacle.format)}：{obstacle.prompt}
         </h2>
-        <div className="choices">
-          {obstacle.choices.map((c) => {
-            let cls = 'choice'
-            if (picked === c) cls += c === obstacle.answer ? ' correct' : ' wrong'
-            return (
-              <button key={c} type="button" className={cls} disabled={locked} onClick={() => answer(c)}>
-                {c}
-              </button>
-            )
-          })}
-        </div>
-        <p className="hint">{picked && picked !== obstacle.answer ? `提示：${obstacle.hint}` : '选对就能前进！'}</p>
+
+        {isDrag ? (
+          <div className="drag-board">
+            <div className="drag-slots" aria-label="组词槽位">
+              {slots.map((token, i) => (
+                <button
+                  key={`slot-${i}`}
+                  type="button"
+                  className={`drag-slot ${token ? 'filled' : ''} ${
+                    locked && slots.every((s) => s) ? (slots.join('|') === obstacle.answer ? 'correct' : 'wrong') : ''
+                  }`}
+                  disabled={locked || !token}
+                  onClick={() => clearSlot(i)}
+                >
+                  {token ?? '□'}
+                </button>
+              ))}
+            </div>
+            <p className="muted drag-hint">点下方词块填入；点槽位可拿回</p>
+            <div className="drag-bank">
+              {bank.map((token, i) => (
+                <button
+                  key={`${token}-${i}`}
+                  type="button"
+                  className="drag-token"
+                  disabled={locked}
+                  onClick={() => placeToken(token, i)}
+                >
+                  {token}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="choices">
+            {obstacle.choices.map((c) => {
+              let cls = 'choice'
+              if (picked === c) cls += c === obstacle.answer ? ' correct' : ' wrong'
+              return (
+                <button key={c} type="button" className={cls} disabled={locked} onClick={() => answer(c)}>
+                  {c}
+                </button>
+              )
+            })}
+          </div>
+        )}
+
+        <p className="hint">
+          {feedback === 'bad' || (picked && picked !== obstacle.answer)
+            ? `提示：${obstacle.hint}`
+            : isDrag
+              ? '拖对顺序就能前进！'
+              : '选对就能前进！'}
+        </p>
       </div>
     </div>
   )

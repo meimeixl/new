@@ -1,4 +1,4 @@
-import { KNOWLEDGE_LABELS } from '../data/continents'
+import { CONTINENTS, KNOWLEDGE_LABELS, getBadgeMeta } from '../data/continents'
 import type { SaveData } from '../data/types'
 
 interface Props {
@@ -8,6 +8,8 @@ interface Props {
 
 export function Codex({ save, onBack }: Props) {
   const allIds = Object.keys(KNOWLEDGE_LABELS)
+  const badges = CONTINENTS.map((c) => c.badge)
+
   return (
     <div>
       <div className="topbar">
@@ -18,9 +20,24 @@ export function Codex({ save, onBack }: Props) {
           <h1 className="brand" style={{ marginTop: 10 }}>
             知识图鉴
           </h1>
-          <p className="sub">通关点亮的要点，家长也能一眼看到</p>
+          <p className="sub">通关点亮的要点与 Boss 徽章</p>
         </div>
       </div>
+
+      <section className="panel" style={{ marginBottom: 16 }}>
+        <h3 style={{ marginTop: 0 }}>大陆徽章</h3>
+        <div className="badge-row">
+          {badges.map((b) => {
+            const lit = (save.badges ?? []).includes(b.id)
+            const meta = getBadgeMeta(b.id)
+            return (
+              <span key={b.id} className={`badge-chip ${lit ? 'lit' : 'dim'}`}>
+                <span aria-hidden>{meta?.emoji ?? '❔'}</span> {lit ? b.name : '尚未点亮'}
+              </span>
+            )
+          })}
+        </div>
+      </section>
 
       <div className="codex-grid">
         {allIds.map((id) => {
@@ -38,13 +55,11 @@ export function Codex({ save, onBack }: Props) {
 
       {save.missBag.length > 0 && (
         <div className="panel" style={{ marginTop: 16 }}>
-          <h3 style={{ marginTop: 0 }}>今日复习袋（首版仅记录）</h3>
-          <p className="muted">错过的题目会记在这里，后续会变成「复习怪」支线。</p>
-          <ul>
-            {save.missBag.slice(-8).map((id) => (
-              <li key={id}>{id}</li>
-            ))}
-          </ul>
+          <h3 style={{ marginTop: 0 }}>今日复习袋</h3>
+          <p className="muted">错过的题会变成「复习怪」支线（首页可打，奖励更高）。</p>
+          <p>
+            当前 {new Set(save.missBag).size} 道 · 凑满 2 道不同题即可出击
+          </p>
         </div>
       )}
     </div>
