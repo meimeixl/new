@@ -3,7 +3,9 @@ import { formatSourceLine } from '../data/continents'
 import type { Continent, Level, Obstacle } from '../data/types'
 import { playCorrect, playWrong, startBgm, stopBgm, warmAudio } from '../lib/audio'
 import { outfitById } from '../lib/save'
+import { extractSpeakTarget, speakableFromAnswer, stopSpeaking } from '../lib/speech'
 import { MuteButton } from './MuteButton'
+import { SpeakButton } from './SpeakButton'
 
 interface ClearResult {
   mistakes: number
@@ -80,6 +82,12 @@ export function LevelPlay({
 
   const obstacle = level.obstacles[index]
   const isDrag = obstacle?.format === 'drag'
+  /** 识字题：汉字山主线，或复习怪里语文知识点 */
+  const literacySpeak = Boolean(
+    obstacle && (level.subject === 'chinese' || obstacle.knowledgeId.startsWith('cn.')),
+  )
+  const promptSpeak = literacySpeak && obstacle ? extractSpeakTarget(obstacle.prompt) : null
+  const answerSpeak = literacySpeak && obstacle ? speakableFromAnswer(obstacle.answer) : null
   const progress = useMemo(
     () => `${Math.min(index + 1, level.obstacles.length)} / ${level.obstacles.length}`,
     [index, level.obstacles.length],
@@ -89,8 +97,15 @@ export function LevelPlay({
   useEffect(() => {
     warmAudio()
     void startBgm()
-    return () => stopBgm()
+    return () => {
+      stopBgm()
+      stopSpeaking()
+    }
   }, [])
+
+  useEffect(() => {
+    stopSpeaking()
+  }, [index])
 
   useEffect(() => {
     if (phase !== 'intro') return
@@ -339,39 +354,52 @@ export function LevelPlay({
       <div className="panel prompt-box">
         <div className="combo">{combo >= 2 ? `连击 ×${combo}${combo >= 3 ? ' 火焰加成！' : ''}` : ' '}</div>
         {sourceLine && <p className="source-line compact">{sourceLine}</p>}
-        <h2>
-          {actionVerb(obstacle.kind, obstacle.format)}：{obstacle.prompt}
-        </h2>
+        <div className="prompt-speak-row">
+          <h2>
+            {actionVerb(obstacle.kind, obstacle.format)}：{obstacle.prompt}
+          </h2>
+          {literacySpeak && (promptSpeak || answerSpeak) && (
+            <SpeakButton text={promptSpeak || answerSpeak || ''} label="听发音" />
+          )}
+        </div>
 
         {isDrag ? (
           <div className="drag-board">
             <div className="drag-slots" aria-label="组词槽位">
               {slots.map((token, i) => (
-                <button
-                  key={`slot-${i}`}
-                  type="button"
-                  className={`drag-slot ${token ? 'filled' : ''} ${
-                    locked && slots.every((s) => s) ? (slots.join('|') === obstacle.answer ? 'correct' : 'wrong') : ''
-                  }`}
-                  disabled={locked || !token}
-                  onClick={() => clearSlot(i)}
-                >
-                  {token ?? '□'}
-                </button>
+                <div key={`slot-${i}`} className="speakable-item">
+                  <button
+                    type="button"
+                    className={`drag-slot ${token ? 'filled' : ''} ${
+                      locked && slots.every((s) => s)
+                        ? slots.join('|') === obstacle.answer
+                          ? 'correct'
+                          : 'wrong'
+                        : ''
+                    }`}
+                    disabled={locked || !token}
+                    onClick={() => clearSlot(i)}
+                  >
+                    {token ?? '□'}
+                  </button>
+                  {literacySpeak && token && <SpeakButton text={token} compact />}
+                </div>
               ))}
             </div>
-            <p className="muted drag-hint">点下方词块填入；点槽位可拿回</p>
+            <p className="muted drag-hint">点下方词块填入；点槽位可拿回{literacySpeak ? '；🔊可听发音' : ''}</p>
             <div className="drag-bank">
               {bank.map((token, i) => (
-                <button
-                  key={`${token}-${i}`}
-                  type="button"
-                  className="drag-token"
-                  disabled={locked}
-                  onClick={() => placeToken(token, i)}
-                >
-                  {token}
-                </button>
+                <div key={`${token}-${i}`} className="speakable-item">
+                  <button
+                    type="button"
+                    className="drag-token"
+                    disabled={locked}
+                    onClick={() => placeToken(token, i)}
+                  >
+                    {token}
+                  </button>
+                  {literacySpeak && <SpeakButton text={token} compact />}
+                </div>
               ))}
             </div>
           </div>
@@ -381,9 +409,12 @@ export function LevelPlay({
               let cls = 'choice'
               if (picked === c) cls += c === obstacle.answer ? ' correct' : ' wrong'
               return (
-                <button key={c} type="button" className={cls} disabled={locked} onClick={() => answer(c)}>
-                  {c}
-                </button>
+                <div key={c} className="speakable-item choice-row">
+                  <button type="button" className={cls} disabled={locked} onClick={() => answer(c)}>
+                    {c}
+                  </button>
+                  {literacySpeak && <SpeakButton text={c} compact />}
+                </div>
               )
             })}
           </div>
