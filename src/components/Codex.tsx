@@ -58,7 +58,7 @@ export function Codex({ save, onBack }: Props) {
           <h3 style={{ marginTop: 0 }}>今日复习袋</h3>
           <p className="muted">错过的题会变成「复习怪」支线（首页可打，奖励更高）。</p>
           <p>
-            当前 {save.missBag.length} 道 · 凑满 2 道即可出击
+            当前 {new Set(save.missBag).size} 道 · 凑满 2 道不同题即可出击
           </p>
         </div>
       )}

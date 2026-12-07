@@ -43,9 +43,15 @@ export function calcStars(mistakes: number): number {
   return 1
 }
 
+/** 错题 id 去重后移到队尾，避免同一题重复累计夸大复习袋 */
 export function pushMissIds(prev: string[], ids: string[], max = 40): string[] {
   if (ids.length === 0) return prev
-  return [...prev, ...ids].slice(-max)
+  let next = [...prev]
+  for (const id of ids) {
+    next = next.filter((x) => x !== id)
+    next.push(id)
+  }
+  return next.slice(-max)
 }
 
 export function removeMissIds(prev: string[], ids: string[]): string[] {

@@ -89,7 +89,7 @@ export function Home({
         </div>
         {reviewReady && (
           <p className="muted" style={{ marginTop: 8 }}>
-            错题袋有 {save.missBag.length} 道，支线不挡主线
+            错题袋有 {new Set(save.missBag).size} 道，支线不挡主线
           </p>
         )}
       </section>

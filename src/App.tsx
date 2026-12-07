@@ -83,7 +83,8 @@ export default function App() {
     patchSave((prev) => {
       const knowledge = new Set(prev.clearedKnowledge)
       for (const k of found.level.knowledgeIds) knowledge.add(k)
-      let missBag = pushMissIds(prev.missBag, result.missedIds)
+      // 答错时已通过 onMiss 写入 missBag，结算不再重复累加
+      let missBag = prev.missBag
       if (isReview) {
         missBag = removeMissIds(missBag, found.level.obstacles.map((o) => o.id))
       }
