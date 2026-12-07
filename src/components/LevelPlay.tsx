@@ -3,7 +3,13 @@ import { formatSourceLine } from '../data/continents'
 import type { Continent, Level, Obstacle } from '../data/types'
 import { playCorrect, playWrong, startBgm, stopBgm, warmAudio } from '../lib/audio'
 import { outfitById } from '../lib/save'
-import { extractSpeakTarget, speakableFromAnswer, stopSpeaking } from '../lib/speech'
+import {
+  extractSpeakTarget,
+  speakableFromAnswer,
+  speakFeedback,
+  stopLearningSpeak,
+  stopSpeaking,
+} from '../lib/speech'
 import { MuteButton } from './MuteButton'
 import { SpeakButton } from './SpeakButton'
 
@@ -104,7 +110,8 @@ export function LevelPlay({
   }, [])
 
   useEffect(() => {
-    stopSpeaking()
+    // 切题只停「听发音」，表扬短句可自然播完
+    stopLearningSpeak()
   }, [index])
 
   useEffect(() => {
@@ -154,6 +161,7 @@ export function LevelPlay({
 
   function handleCorrect(nextComboBase: number) {
     void playCorrect()
+    void speakFeedback('correct')
     setFeedback('good')
     const nextCombo = nextComboBase + 1
     setCombo(nextCombo)
@@ -180,9 +188,11 @@ export function LevelPlay({
   function handleIncorrect() {
     if (!obstacle) return
     void playWrong()
+    const nextHearts = hearts - 1
+    // 最后一颗心掉完时改播「失败鼓励」，避免叠两句
+    void speakFeedback(nextHearts > 0 ? 'wrong' : 'fail')
     setFeedback('bad')
     setShake(true)
-    const nextHearts = hearts - 1
     const nextMistakes = mistakes + 1
     setHearts(nextHearts)
     setMistakes(nextMistakes)

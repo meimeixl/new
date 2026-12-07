@@ -12,7 +12,7 @@ interface Props {
   label?: string
 }
 
-const STATUS_TIP: Record<Exclude<SpeakStatus, 'ok' | 'empty'>, string> = {
+const STATUS_TIP: Record<Exclude<SpeakStatus, 'ok' | 'empty' | 'muted'>, string> = {
   unsupported: '这台设备暂时不能读音，请请大人帮忙念一念～',
   error: '读音出了点小问题，请再试一次或请大人帮忙念～',
 }
@@ -42,7 +42,7 @@ export function SpeakButton({
       window.setTimeout(() => setPlaying(false), 900)
       return
     }
-    if (status === 'empty') return
+    if (status === 'empty' || status === 'muted') return
     setTip(STATUS_TIP[status])
     window.setTimeout(() => setTip(null), 3200)
   }

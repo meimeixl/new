@@ -1,13 +1,36 @@
 /**
- * 识字读音：Web Speech API（zh-CN）合成。
- * 与关卡 BGM/音效静音独立——读音是学习必需，始终可播。
+ * 识字读音 + 答对/答错反馈语音：Web Speech API（zh-CN）。
+ * - 学习读音（听发音按钮）：与全局静音独立，始终可播。
+ * - 表扬/鼓励反馈：跟随全局静音（与 BGM/音效同类反馈）。
  */
 
-export type SpeakStatus = 'ok' | 'unsupported' | 'empty' | 'error'
+import { isMuted, subscribeMuted } from './audio'
+
+export type SpeakStatus = 'ok' | 'unsupported' | 'empty' | 'error' | 'muted'
+export type FeedbackKind = 'correct' | 'wrong' | 'fail' | 'clear'
 
 const PINYIN_RE =
   /(?:[bpmfdtnlgkhjqxzcsryw]?h?|[zcs]h)?[aeiouüvāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+[ngr]?/giu
 const HAN_RE = /[\u4e00-\u9fff]+/u
+
+/** 当前 utterance 用途：切题只停学习读音，表扬短句可播完 */
+type SpeakRole = 'learn' | 'feedback'
+let activeRole: SpeakRole | null = null
+let muteWatchReady = false
+
+const FEEDBACK_LINES: Record<FeedbackKind, string[]> = {
+  correct: ['太棒了！', '答对了！', '真厉害！', '做得好！', '你真聪明！'],
+  wrong: ['没关系，再试一次。', '别放弃，加油！', '再选一次就好。', '没关系哦，慢慢来。'],
+  fail: ['别灰心，再闯一次！', '没关系，马上重来就能赢。', '加油，再试一关！'],
+  clear: ['太厉害了，通关啦！', '真棒，闯关成功！', '恭喜你，过关了！', '哇，你做到了！'],
+}
+
+const feedbackCursor: Record<FeedbackKind, number> = {
+  correct: 0,
+  wrong: 0,
+  fail: 0,
+  clear: 0,
+}
 
 /** 浏览器是否支持语音合成 */
 export function canSpeak(): boolean {
@@ -76,11 +99,27 @@ function ensureVoices(): Promise<SpeechSynthesisVoice[]> {
   })
 }
 
-/**
- * 朗读文本。不检查全局静音。
- * 返回状态供 UI 提示；失败不抛错、不卡死。
- */
-export async function speakZh(text: string): Promise<SpeakStatus> {
+function ensureMuteWatch() {
+  if (muteWatchReady || typeof window === 'undefined') return
+  muteWatchReady = true
+  subscribeMuted((muted) => {
+    // 静音只打断表扬/鼓励；学习读音仍可继续或再点播
+    if (muted && activeRole === 'feedback') stopSpeaking()
+  })
+}
+
+function nextFeedbackLine(kind: FeedbackKind): string {
+  const lines = FEEDBACK_LINES[kind]
+  const start = feedbackCursor[kind] % lines.length
+  feedbackCursor[kind] = start + 1
+  return lines[start]
+}
+
+async function speakUtterance(
+  text: string,
+  role: SpeakRole,
+  opts: { rate: number; pitch: number },
+): Promise<SpeakStatus> {
   const trimmed = text.trim()
   if (!trimmed) return 'empty'
   if (!canSpeak()) return 'unsupported'
@@ -88,24 +127,71 @@ export async function speakZh(text: string): Promise<SpeakStatus> {
   try {
     await ensureVoices()
     window.speechSynthesis.cancel()
+    activeRole = role
     const u = new SpeechSynthesisUtterance(trimmed)
     u.lang = 'zh-CN'
-    u.rate = 0.9
-    u.pitch = 1
+    u.rate = opts.rate
+    u.pitch = opts.pitch
     const voice = pickZhVoice()
     if (voice) u.voice = voice
+    u.onend = () => {
+      if (activeRole === role) activeRole = null
+    }
+    u.onerror = () => {
+      if (activeRole === role) activeRole = null
+    }
     window.speechSynthesis.speak(u)
     return 'ok'
   } catch {
+    activeRole = null
     return 'error'
   }
 }
 
+/**
+ * 学习读音。不检查全局静音。
+ * 返回状态供 UI 提示；失败不抛错、不卡死。
+ */
+export async function speakZh(text: string): Promise<SpeakStatus> {
+  return speakUtterance(text, 'learn', { rate: 0.9, pitch: 1 })
+}
+
+/**
+ * 答对表扬 / 答错鼓励 / 失败重来 / 通关庆祝。
+ * 跟随全局静音（反馈音效类）；与听发音按钮共用 Web Speech，会互相打断。
+ */
+export async function speakFeedback(kind: FeedbackKind): Promise<SpeakStatus> {
+  ensureMuteWatch()
+  if (isMuted()) return 'muted'
+  const line = nextFeedbackLine(kind)
+  // 鼓励略慢一点、表扬略欢快一点；失败温和、通关更有精神
+  const tone =
+    kind === 'correct'
+      ? { rate: 1.05, pitch: 1.15 }
+      : kind === 'clear'
+        ? { rate: 1.08, pitch: 1.2 }
+        : kind === 'fail'
+          ? { rate: 0.95, pitch: 1.05 }
+          : { rate: 0.98, pitch: 1.08 }
+  return speakUtterance(line, 'feedback', tone)
+}
+
+/** 停止全部语音（离开关卡等） */
 export function stopSpeaking(): void {
-  if (!canSpeak()) return
+  if (!canSpeak()) {
+    activeRole = null
+    return
+  }
   try {
     window.speechSynthesis.cancel()
   } catch {
     /* ignore */
   }
+  activeRole = null
+}
+
+/** 切题时只停学习读音，让表扬短句播完 */
+export function stopLearningSpeak(): void {
+  if (activeRole !== 'learn') return
+  stopSpeaking()
 }

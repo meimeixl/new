@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import type { Level } from '../data/types'
 import { formatSourceLine } from '../data/continents'
 import { playClear, stopBgm } from '../lib/audio'
+import { speakFeedback, stopSpeaking } from '../lib/speech'
 import { MuteButton } from './MuteButton'
 
 interface BadgeInfo {
@@ -48,6 +49,8 @@ export function Result({
   useEffect(() => {
     stopBgm()
     void playClear()
+    void speakFeedback('clear')
+    return () => stopSpeaking()
   }, [])
 
   return (
