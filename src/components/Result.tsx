@@ -1,5 +1,8 @@
+import { useEffect } from 'react'
 import type { Level } from '../data/types'
 import { formatSourceLine } from '../data/continents'
+import { playClear, stopBgm } from '../lib/audio'
+import { MuteButton } from './MuteButton'
 
 interface BadgeInfo {
   id: string
@@ -42,8 +45,16 @@ export function Result({
 }: Props) {
   const source = formatSourceLine(level)
 
+  useEffect(() => {
+    stopBgm()
+    void playClear()
+  }, [])
+
   return (
     <div className="panel result-banner">
+      <div className="intro-top">
+        <MuteButton compact />
+      </div>
       <h1>{isReview ? '复习怪倒下！' : '通关！'}</h1>
       {!isReview && <div className="result-stars">{'★'.repeat(stars)}{'☆'.repeat(3 - stars)}</div>}
       <p style={{ fontSize: '1.2rem', fontWeight: 800 }}>{level.title} 征服成功</p>
