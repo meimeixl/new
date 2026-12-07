@@ -1,20 +1,37 @@
-import { CONTINENTS } from '../data/continents'
+import { CONTINENTS, getBadgeMeta } from '../data/continents'
 import type { SaveData, SubjectId } from '../data/types'
 import { outfitById } from '../lib/save'
 
 interface Props {
   save: SaveData
+  reviewReady: boolean
   onOpenContinent: (id: SubjectId) => void
   onOpenShop: () => void
   onOpenCodex: () => void
+  onPlayReview: () => void
 }
 
-export function Home({ save, onOpenContinent, onOpenShop, onOpenCodex }: Props) {
+export function Home({
+  save,
+  reviewReady,
+  onOpenContinent,
+  onOpenShop,
+  onOpenCodex,
+  onPlayReview,
+}: Props) {
   const outfit = outfitById(save.equippedOutfit)
   const cleared = Object.keys(save.levelStars).length
   const totalLevels = CONTINENTS.reduce((n, c) => n + c.levels.length, 0)
   const nextGoal =
-    cleared === 0 ? '今天先闯过第 1 关！' : cleared >= totalLevels ? '全部通关啦，去刷三星吧！' : '再闯 1 关，变强一点点！'
+    cleared === 0
+      ? '今天先闯过第 1 关！'
+      : cleared >= totalLevels
+        ? '全部通关啦，去刷三星或打复习怪吧！'
+        : '再闯 1 关，变强一点点！'
+
+  const badges = (save.badges ?? [])
+    .map((id) => getBadgeMeta(id))
+    .filter((b): b is NonNullable<typeof b> => Boolean(b))
 
   return (
     <div>
@@ -46,6 +63,17 @@ export function Home({ save, onOpenContinent, onOpenShop, onOpenCodex }: Props) 
         <p className="muted" style={{ marginTop: 8 }}>
           已通关 {cleared}/{totalLevels} 关
         </p>
+
+        {badges.length > 0 && (
+          <div className="badge-row" aria-label="已获徽章">
+            {badges.map((b) => (
+              <span key={b.id} className="badge-chip lit" title={b.name}>
+                <span aria-hidden>{b.emoji}</span> {b.name}
+              </span>
+            ))}
+          </div>
+        )}
+
         <div className="actions">
           <button className="btn btn-secondary" type="button" onClick={onOpenShop}>
             换装背包
@@ -53,7 +81,17 @@ export function Home({ save, onOpenContinent, onOpenShop, onOpenCodex }: Props) 
           <button className="btn btn-ghost" type="button" onClick={onOpenCodex}>
             知识图鉴
           </button>
+          {reviewReady && (
+            <button className="btn btn-review" type="button" onClick={onPlayReview}>
+              打复习怪（高奖励）
+            </button>
+          )}
         </div>
+        {reviewReady && (
+          <p className="muted" style={{ marginTop: 8 }}>
+            错题袋有 {save.missBag.length} 道，支线不挡主线
+          </p>
+        )}
       </section>
 
       <section className="panel">
@@ -64,6 +102,7 @@ export function Home({ save, onOpenContinent, onOpenShop, onOpenCodex }: Props) 
         <div className="continents" style={{ marginTop: 14 }}>
           {CONTINENTS.map((c) => {
             const done = c.levels.filter((l) => save.levelStars[l.id]).length
+            const hasBadge = (save.badges ?? []).includes(c.badge.id)
             return (
               <button
                 key={c.id}
@@ -76,6 +115,7 @@ export function Home({ save, onOpenContinent, onOpenShop, onOpenCodex }: Props) 
                 <p>{c.tagline}</p>
                 <p className="stars-inline" style={{ marginTop: 8 }}>
                   {done}/{c.levels.length} 关
+                  {hasBadge ? ` · ${c.badge.emoji}` : ''}
                 </p>
               </button>
             )

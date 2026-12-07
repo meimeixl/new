@@ -13,6 +13,7 @@ export function defaultSave(): SaveData {
     clearedKnowledge: [],
     missBag: [],
     bestCombo: 0,
+    badges: [],
   }
 }
 
@@ -40,4 +41,15 @@ export function calcStars(mistakes: number): number {
   if (mistakes <= 0) return 3
   if (mistakes <= 1) return 2
   return 1
+}
+
+export function pushMissIds(prev: string[], ids: string[], max = 40): string[] {
+  if (ids.length === 0) return prev
+  return [...prev, ...ids].slice(-max)
+}
+
+export function removeMissIds(prev: string[], ids: string[]): string[] {
+  if (ids.length === 0) return prev
+  const drop = new Set(ids)
+  return prev.filter((id) => !drop.has(id))
 }
