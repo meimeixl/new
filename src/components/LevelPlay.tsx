@@ -162,6 +162,12 @@ export function LevelPlay({ continent, level, outfitId, onExit, onClear, onFail 
     )
   }
 
+  const total = level.obstacles.length
+  const clearedCount = index
+  // Fill and avatar stay left of the obstacle; last question keeps room to "rush the door".
+  const fillPct = total === 0 ? 0 : (clearedCount / total) * 100
+  const avatarPct = total === 0 ? 0 : Math.min(78, (clearedCount / total) * 78)
+
   return (
     <div className="level-screen">
       <div className="hud">
@@ -178,15 +184,29 @@ export function LevelPlay({ continent, level, outfitId, onExit, onClear, onFail 
       <div className={`scene ${continent.id}`}>
         {feedback && <div className={`flash ${feedback === 'bad' ? 'bad' : ''}`} />}
         {floatPts !== null && <div className="float-score">+{floatPts}</div>}
-        <div className="scene-track">
+        <div className="runway" aria-label="闯关进度">
+          <div className="runway-line">
+            <span className="runway-fill" style={{ width: `${fillPct}%` }} />
+          </div>
+          <div className="runway-dots">
+            {level.obstacles.map((o, i) => (
+              <span
+                key={o.id}
+                className={`run-dot ${i < clearedCount ? 'done' : ''} ${i === index ? 'current' : ''}`}
+              />
+            ))}
+          </div>
           <div
-            className="avatar-run"
-            style={{ transform: `translateX(${index * 12}px) scale(${1 + Math.min(combo, 3) * 0.03})` }}
+            className="avatar-run on-runway"
+            style={{
+              left: `calc(${avatarPct}% + 4px)`,
+              transform: `scale(${1 + Math.min(combo, 3) * 0.04})`,
+            }}
           >
             {outfit.emoji}
           </div>
           <div
-            className={`obstacle-visual ${clearedAnim ? 'cleared' : ''} ${shake ? 'shake' : ''} ${
+            className={`obstacle-visual on-runway-end ${clearedAnim ? 'cleared' : ''} ${shake ? 'shake' : ''} ${
               feedback === 'good' ? 'pulse-win' : ''
             }`}
           >

@@ -249,6 +249,34 @@ button {
   opacity: 0.55;
 }
 
+.path-node.fresh {
+  border-color: #e07a3d;
+  box-shadow: 0 0 0 3px rgba(224, 122, 61, 0.25);
+  animation: freshPulse 1.4s ease-in-out infinite;
+}
+
+.new-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e07a3d;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 900;
+  vertical-align: middle;
+}
+
+@keyframes freshPulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
 .path-node .idx {
   width: 42px;
   height: 42px;
@@ -329,9 +357,72 @@ button {
   padding: 24px 8px 18px;
 }
 
+.runway {
+  position: relative;
+  width: 92%;
+  min-height: 168px;
+  margin: 18px auto 10px;
+}
+
+.runway-line {
+  position: absolute;
+  left: 8px;
+  right: 108px;
+  top: 52%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(31, 42, 36, 0.12);
+  overflow: hidden;
+}
+
+.runway-fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #f0b429, #2f8f6b);
+  transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.runway-dots {
+  position: absolute;
+  left: 8px;
+  right: 108px;
+  top: calc(52% + 18px);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.run-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff8e8;
+  border: 2px solid rgba(31, 42, 36, 0.25);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+}
+
+.run-dot.done {
+  background: #2f8f6b;
+  border-color: #1f6b4f;
+}
+
+.run-dot.current {
+  background: #f0b429;
+  border-color: #c48a12;
+  transform: scale(1.2);
+}
+
 .avatar-run {
   font-size: 3.2rem;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.avatar-run.on-runway {
+  position: absolute;
+  bottom: 54px;
+  z-index: 2;
+  line-height: 1;
+  max-width: calc(100% - 120px);
 }
 
 .obstacle-visual {
@@ -344,6 +435,15 @@ button {
   background: rgba(255, 248, 232, 0.85);
   border: 3px solid rgba(31, 42, 36, 0.15);
   transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.obstacle-visual.on-runway-end {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  min-width: 88px;
+  min-height: 88px;
+  font-size: 2.2rem;
 }
 
 .obstacle-visual.cleared {
@@ -494,6 +594,25 @@ button {
   font-size: 2.4rem;
   color: var(--star);
   margin: 8px 0 16px;
+}
+
+.unlock-banner {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f0b429, #e07a3d);
+  color: #fff;
+  font-family: 'ZCOOL KuaiLe', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+  animation: freshPulse 1.2s ease-in-out infinite;
+}
+
+.combo-line {
+  font-weight: 900;
+  color: #c45c12;
+  margin: 6px 0;
 }
 
 .shop-grid,

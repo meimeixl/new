@@ -13,7 +13,16 @@ type Screen =
   | { name: 'home' }
   | { name: 'map'; subject: SubjectId }
   | { name: 'level'; levelId: string }
-  | { name: 'result'; levelId: string; stars: number; gemsEarned: number; isNewBest: boolean }
+  | {
+      name: 'result'
+      levelId: string
+      stars: number
+      gemsEarned: number
+      isNewBest: boolean
+      comboMax: number
+      unlockedNext: boolean
+      isBestCombo: boolean
+    }
   | { name: 'shop' }
   | { name: 'codex' }
 
@@ -39,6 +48,11 @@ export default function App() {
     const prevBest = save.levelStars[levelId] ?? 0
     const isNewBest = stars > prevBest
     const starDelta = Math.max(0, stars - prevBest)
+    const levels = found.continent.levels
+    const idx = levels.findIndex((l) => l.id === levelId)
+    const next = levels[idx + 1]
+    const unlockedNext = Boolean(next && prevBest === 0)
+    const isBestCombo = result.comboMax > (save.bestCombo ?? 0)
 
     patchSave((prev) => {
       const knowledge = new Set(prev.clearedKnowledge)
@@ -52,6 +66,7 @@ export default function App() {
           [levelId]: Math.max(prevBest, stars),
         },
         clearedKnowledge: [...knowledge],
+        bestCombo: Math.max(prev.bestCombo ?? 0, result.comboMax),
       }
     })
 
@@ -61,6 +76,9 @@ export default function App() {
       stars,
       gemsEarned: result.gemsEarned,
       isNewBest,
+      comboMax: result.comboMax,
+      unlockedNext,
+      isBestCombo,
     })
   }
 
@@ -135,6 +153,9 @@ export default function App() {
         stars={screen.stars}
         gemsEarned={screen.gemsEarned}
         isNewBest={screen.isNewBest}
+        comboMax={screen.comboMax}
+        unlockedNext={screen.unlockedNext}
+        isBestCombo={screen.isBestCombo}
         onNext={() => goNextAfterResult(screen.levelId)}
         onMap={() => setScreen({ name: 'map', subject: found.continent.id })}
       />

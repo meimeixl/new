@@ -26,6 +26,9 @@ export function Home({ save, onOpenContinent, onOpenShop, onOpenCodex }: Props) 
         <div className="wallet">
           <div className="chip">⭐ {save.stars}</div>
           <div className="chip">💎 {save.gems}</div>
+          <div className="chip" title="历史最高连击">
+            🔥 最高连击 ×{save.bestCombo ?? 0}
+          </div>
         </div>
       </div>
 
