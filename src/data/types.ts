@@ -2,6 +2,7 @@ export type SubjectId = 'chinese' | 'math' | 'english'
 export type ObstacleKind = 'door' | 'bridge' | 'monster'
 export type QuestionFormat = 'choice' | 'drag'
 export type LevelKind = 'normal' | 'treasure' | 'boss' | 'review'
+export type VolumeId = '上册' | '下册' | '全一册'
 
 export interface CurriculumSource {
   /** 年级，如「二年级」 */
@@ -12,6 +13,38 @@ export interface CurriculumSource {
   book: string
   /** 知识点一句话（自编映射，非教材原文） */
   topic: string
+}
+
+/** 可扩展题库条目：按年级册次知识点索引，可分批入库 */
+export interface BankItem {
+  id: string
+  subject: SubjectId
+  /** 1–6 */
+  grade: number
+  volume: VolumeId
+  knowledgeId: string
+  kind: ObstacleKind
+  format?: QuestionFormat
+  prompt: string
+  choices: string[]
+  answer: string
+  hint: string
+  /** 可选标签：生字 / 词语 / 古诗 / 运算 … */
+  tags?: string[]
+}
+
+/** 课标目录节点：结构可容纳全量，首批可部分填题 */
+export interface CurriculumNode {
+  id: string
+  subject: SubjectId
+  grade: number
+  volume: VolumeId
+  knowledgeId: string
+  label: string
+  book: string
+  topic: string
+  /** first-batch | stub | planned */
+  coverage: 'first-batch' | 'stub' | 'planned'
 }
 
 export interface Obstacle {
