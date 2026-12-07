@@ -12,6 +12,7 @@ export function defaultSave(): SaveData {
     levelStars: {},
     clearedKnowledge: [],
     missBag: [],
+    bestCombo: 0,
   }
 }
 

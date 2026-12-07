@@ -37,8 +37,12 @@ export function ContinentMap({ continent, save, onBack, onPlay }: Props) {
           const prevId = index === 0 ? null : continent.levels[index - 1].id
           const unlocked = index === 0 || Boolean(prevId && save.levelStars[prevId])
           const stars = save.levelStars[level.id] ?? 0
+          const freshlyUnlocked = unlocked && stars === 0 && index > 0
           return (
-            <div key={level.id} className={`path-node ${unlocked ? '' : 'locked'}`}>
+            <div
+              key={level.id}
+              className={`path-node ${unlocked ? '' : 'locked'} ${freshlyUnlocked ? 'fresh' : ''}`}
+            >
               <div className="idx" style={{ background: continent.accent }}>
                 {index + 1}
               </div>
@@ -48,6 +52,7 @@ export function ContinentMap({ continent, save, onBack, onPlay }: Props) {
                   <span className="muted" style={{ fontSize: '0.85rem', marginLeft: 8 }}>
                     {kindLabel(level.kind)}
                   </span>
+                  {freshlyUnlocked && <span className="new-badge">新解锁</span>}
                 </h3>
                 <p>{level.goal}</p>
                 {stars > 0 && <div className="stars-inline">{'★'.repeat(stars)}{'☆'.repeat(3 - stars)}</div>}

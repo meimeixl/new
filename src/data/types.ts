@@ -47,4 +47,6 @@ export interface SaveData {
   levelStars: Record<string, number>
   clearedKnowledge: string[]
   missBag: string[]
+  /** Lifetime best combo across cleared runs */
+  bestCombo: number
 }
