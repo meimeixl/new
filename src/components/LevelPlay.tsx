@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { formatSourceLine } from '../data/continents'
 import type { Continent, Level, Obstacle } from '../data/types'
+import { playCorrect, playWrong, startBgm, stopBgm, warmAudio } from '../lib/audio'
 import { outfitById } from '../lib/save'
+import { MuteButton } from './MuteButton'
 
 interface ClearResult {
   mistakes: number
@@ -85,9 +87,20 @@ export function LevelPlay({
   const sourceLine = formatSourceLine(level)
 
   useEffect(() => {
+    warmAudio()
+    void startBgm()
+    return () => stopBgm()
+  }, [])
+
+  useEffect(() => {
     if (phase !== 'intro') return
     const t = window.setTimeout(() => setPhase('play'), 1600)
     return () => window.clearTimeout(t)
+  }, [phase])
+
+  useEffect(() => {
+    if (phase === 'fail') stopBgm()
+    if (phase === 'intro') void startBgm()
   }, [phase])
 
   useEffect(() => {
@@ -125,6 +138,7 @@ export function LevelPlay({
   }
 
   function handleCorrect(nextComboBase: number) {
+    void playCorrect()
     setFeedback('good')
     const nextCombo = nextComboBase + 1
     setCombo(nextCombo)
@@ -140,6 +154,7 @@ export function LevelPlay({
       setLocked(false)
       const next = index + 1
       if (next >= level.obstacles.length) {
+        stopBgm()
         finishWin(mistakes, Math.max(comboMax, nextCombo), missed)
       } else {
         setIndex(next)
@@ -149,6 +164,7 @@ export function LevelPlay({
 
   function handleIncorrect() {
     if (!obstacle) return
+    void playWrong()
     setFeedback('bad')
     setShake(true)
     const nextHearts = hearts - 1
@@ -219,6 +235,9 @@ export function LevelPlay({
   if (phase === 'intro') {
     return (
       <div className="panel intro-banner">
+        <div className="intro-top">
+          <MuteButton compact />
+        </div>
         <h1>{level.title}</h1>
         <p style={{ fontSize: '1.2rem', fontWeight: 700 }}>{level.goal}</p>
         {isReview && <p className="review-tag">支线 · 奖励更高 · 不挡主线</p>}
@@ -231,6 +250,9 @@ export function LevelPlay({
   if (phase === 'fail') {
     return (
       <div className="panel result-banner">
+        <div className="intro-top">
+          <MuteButton compact />
+        </div>
         <h1>再试一次！</h1>
         <p>心用完了，永久奖励还在，马上重来就能赢。</p>
         <div className="actions" style={{ justifyContent: 'center' }}>
@@ -274,7 +296,10 @@ export function LevelPlay({
           {'❤️'.repeat(hearts)}
           {'🖤'.repeat(3 - hearts)}
         </div>
-        <div className="chip">{isReview ? '复习怪' : '障碍'} {progress}</div>
+        <div className="hud-right">
+          <MuteButton compact />
+          <div className="chip">{isReview ? '复习怪' : '障碍'} {progress}</div>
+        </div>
       </div>
 
       <div className={`scene ${continent.id}`}>

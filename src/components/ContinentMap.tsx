@@ -1,5 +1,6 @@
 import type { Continent, SaveData } from '../data/types'
 import { formatSourceLine } from '../data/continents'
+import { MuteButton } from './MuteButton'
 
 interface Props {
   continent: Continent
@@ -40,6 +41,7 @@ export function ContinentMap({
           <p className="sub">{continent.tagline}</p>
         </div>
         <div className="wallet">
+          <MuteButton />
           <div className="chip">⭐ {save.stars}</div>
           <div className="chip">💎 {save.gems}</div>
           <div className={`chip badge-chip ${hasBadge ? 'lit' : 'dim'}`} title={continent.badge.name}>

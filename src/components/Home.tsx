@@ -1,6 +1,7 @@
 import { CONTINENTS, getBadgeMeta } from '../data/continents'
 import type { SaveData, SubjectId } from '../data/types'
 import { outfitById } from '../lib/save'
+import { MuteButton } from './MuteButton'
 
 interface Props {
   save: SaveData
@@ -41,6 +42,7 @@ export function Home({
           <p className="sub">用知识开门、修桥、打怪 —— 短回合爽通关</p>
         </div>
         <div className="wallet">
+          <MuteButton />
           <div className="chip">⭐ {save.stars}</div>
           <div className="chip">💎 {save.gems}</div>
           <div className="chip" title="历史最高连击">

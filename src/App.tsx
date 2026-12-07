@@ -15,6 +15,7 @@ import {
   getLevel,
 } from './data/continents'
 import type { Level, SaveData, SubjectId } from './data/types'
+import { warmAudio } from './lib/audio'
 import { calcStars, loadSave, pushMissIds, removeMissIds, writeSave } from './lib/save'
 
 type Screen =
@@ -150,7 +151,10 @@ export default function App() {
         onOpenContinent={(id) => setScreen({ name: 'map', subject: id })}
         onOpenShop={() => setScreen({ name: 'shop' })}
         onOpenCodex={() => setScreen({ name: 'codex' })}
-        onPlayReview={() => setScreen({ name: 'level', levelId: REVIEW_LEVEL_ID, review: true })}
+        onPlayReview={() => {
+          warmAudio()
+          setScreen({ name: 'level', levelId: REVIEW_LEVEL_ID, review: true })
+        }}
       />
     )
   } else if (screen.name === 'map') {
@@ -164,8 +168,14 @@ export default function App() {
           save={save}
           reviewReady={Boolean(reviewLevel)}
           onBack={() => setScreen({ name: 'home' })}
-          onPlay={(levelId) => setScreen({ name: 'level', levelId })}
-          onPlayReview={() => setScreen({ name: 'level', levelId: REVIEW_LEVEL_ID, review: true })}
+          onPlay={(levelId) => {
+            warmAudio()
+            setScreen({ name: 'level', levelId })
+          }}
+          onPlayReview={() => {
+            warmAudio()
+            setScreen({ name: 'level', levelId: REVIEW_LEVEL_ID, review: true })
+          }}
         />
       )
     }
