@@ -1,4 +1,9 @@
 import type { BankItem, CurriculumSource, Level, LevelKind, Obstacle, SubjectId } from '../types'
+import { CURRICULUM_CATALOG } from './catalog'
+
+function knowledgeLabel(id: string): string {
+  return CURRICULUM_CATALOG.find((n) => n.knowledgeId === id)?.label ?? id
+}
 
 export function gradeLabel(grade: number): string {
   const map: Record<number, string> = {
@@ -55,7 +60,7 @@ export function packLevel(
     grade: gradeLabel(first.grade),
     volume: first.volume === '全一册' ? '全一册' : first.volume,
     book: spec.book,
-    topic: [...new Set(items.map((i) => i.knowledgeId))].join(' · '),
+    topic: [...new Set(items.map((i) => knowledgeLabel(i.knowledgeId)))].join(' · '),
   }
   return {
     id: spec.id,

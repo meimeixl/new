@@ -42,7 +42,7 @@ export function buildMathLevels(): Level[] {
       if (index === total - 1) return '山谷算王'
       const g = gradeLabel(chunk[0].grade)
       const vol = chunk[0].volume === '全一册' ? '' : chunk[0].volume
-      return `${g}${vol}·${topicTitle(chunk[0].knowledgeId)}`
+      return `${g}${vol}·${topicTitle(chunk[0].knowledgeId)}·${index + 1}`
     },
     goalFor: (chunk, index, total) => {
       if (index === total - 1) return '击败算王，点亮算术谷徽章'
