@@ -361,9 +361,216 @@ const CN_CHARS = {
       ['思', 'sī', '思想'],
       ['想', 'xiǎng', '思想'],
       ['悟', 'wù', '领悟'],
+      // cn.char.g6d 加厚（总复习常用字，公开课标向，非教材页）
+      ['显', 'xiǎn', '明显'],
+      ['著', 'zhù', '显著'],
+      ['彻', 'chè', '彻底'],
+      ['底', 'dǐ', '到底'],
+      ['透', 'tòu', '透彻'],
+      ['贯', 'guàn', '贯彻'],
+      ['蕴', 'yùn', '蕴含'],
+      ['含', 'hán', '蕴含'],
+      ['辩', 'biàn', '辩证'],
+      ['证', 'zhèng', '辩证'],
+      ['阐', 'chǎn', '阐述'],
+      ['述', 'shù', '阐述'],
     ],
   },
 }
+
+/** Pass-2 扩充：公开小学常用字表向加厚（自编拼音题，非整页字表抄录） */
+const EXTRA_CN_CHARS = {
+  1: {
+    上册: [
+      ['爸', 'bà', '爸爸'],
+      ['哥', 'gē', '哥哥'],
+      ['姐', 'jiě', '姐姐'],
+      ['弟', 'dì', '弟弟'],
+      ['妹', 'mèi', '妹妹'],
+      ['学', 'xué', '学习'],
+      ['习', 'xí', '练习'],
+      ['字', 'zì', '汉字'],
+      ['词', 'cí', '词语'],
+      ['句', 'jù', '句子'],
+      ['文', 'wén', '语文'],
+      ['本', 'běn', '书本'],
+    ],
+    下册: [
+      ['东', 'dōng', '东方'],
+      ['西', 'xī', '西方'],
+      ['南', 'nán', '南方'],
+      ['北', 'běi', '北方'],
+      ['左', 'zuǒ', '左边'],
+      ['右', 'yòu', '右边'],
+      ['白', 'bái', '白色'],
+      ['黑', 'hēi', '黑色'],
+      ['红', 'hóng', '红色'],
+      ['绿', 'lǜ', '绿色'],
+      ['黄', 'huáng', '黄色'],
+      ['蓝', 'lán', '蓝色'],
+    ],
+  },
+  2: {
+    上册: [
+      ['校', 'xiào', '学校'],
+      ['园', 'yuán', '校园'],
+      ['班', 'bān', '班级'],
+      ['级', 'jí', '年级'],
+      ['同', 'tóng', '同学'],
+      ['学', 'xué', '同学'],
+      ['老', 'lǎo', '老师'],
+      ['师', 'shī', '教师'],
+      ['课', 'kè', '上课'],
+      ['堂', 'táng', '课堂'],
+      ['作', 'zuò', '作业'],
+      ['业', 'yè', '功课'],
+    ],
+    下册: [
+      ['晴', 'qíng', '晴天'],
+      ['阴', 'yīn', '阴天'],
+      ['雷', 'léi', '打雷'],
+      ['电', 'diàn', '闪电'],
+      ['霜', 'shuāng', '霜冻'],
+      ['雾', 'wù', '大雾'],
+      ['冰', 'bīng', '冰块'],
+      ['汽', 'qì', '水汽'],
+      ['汽', 'qì', '汽车'],
+      ['车', 'chē', '火车'],
+      ['船', 'chuán', '轮船'],
+      ['飞', 'fēi', '飞机'],
+    ],
+  },
+  3: {
+    上册: [
+      ['景', 'jǐng', '风景'],
+      ['色', 'sè', '景色'],
+      ['鲜', 'xiān', '新鲜'],
+      ['艳', 'yàn', '鲜艳'],
+      ['碧', 'bì', '碧绿'],
+      ['翠', 'cuì', '翠绿'],
+      ['苍', 'cāng', '苍茫'],
+      ['茫', 'máng', '苍茫'],
+      ['辽', 'liáo', '辽阔'],
+      ['阔', 'kuò', '广阔'],
+      ['巍', 'wēi', '巍峨'],
+      ['峨', 'é', '巍峨'],
+    ],
+    下册: [
+      ['慈', 'cí', '慈祥'],
+      ['祥', 'xiáng', '慈祥'],
+      ['和', 'hé', '和蔼'],
+      ['蔼', 'ǎi', '和蔼'],
+      ['严', 'yán', '严厉'],
+      ['厉', 'lì', '严厉'],
+      ['温', 'wēn', '温和'],
+      ['柔', 'róu', '温柔'],
+      ['激', 'jī', '激动'],
+      ['动', 'dòng', '感动'],
+      ['兴', 'xīng', '兴奋'],
+      ['奋', 'fèn', '兴奋'],
+    ],
+  },
+  4: {
+    上册: [
+      ['描', 'miáo', '描绘'],
+      ['绘', 'huì', '绘画'],
+      ['刻', 'kè', '刻画'],
+      ['画', 'huà', '图画'],
+      ['抒', 'shū', '抒情'],
+      ['情', 'qíng', '感情'],
+      ['叙', 'xù', '叙述'],
+      ['述', 'shù', '讲述'],
+      ['议', 'yì', '议论'],
+      ['论', 'lùn', '讨论'],
+      ['说', 'shuō', '说明'],
+      ['明', 'míng', '证明'],
+    ],
+    下册: [
+      ['励', 'lì', '鼓励'],
+      ['鼓', 'gǔ', '鼓舞'],
+      ['舞', 'wǔ', '鼓舞'],
+      ['激', 'jī', '激励'],
+      ['励', 'lì', '奖励'],
+      ['奖', 'jiǎng', '夸奖'],
+      ['夸', 'kuā', '夸奖'],
+      ['赞', 'zàn', '赞美'],
+      ['美', 'měi', '赞美'],
+      ['扬', 'yáng', '表扬'],
+      ['表', 'biǎo', '表达'],
+      ['达', 'dá', '传达'],
+    ],
+  },
+  5: {
+    上册: [
+      ['哉', 'zāi', '呜呼哀哉'],
+      ['兮', 'xī', '文言叹词'],
+      ['尔', 'ěr', '你/如此'],
+      ['若', 'ruò', '如果/像'],
+      ['如', 'rú', '如同'],
+      ['犹', 'yóu', '犹如'],
+      ['似', 'sì', '好似'],
+      ['宛', 'wǎn', '宛如'],
+      ['仿', 'fǎng', '仿佛'],
+      ['佛', 'fú', '仿佛'],
+      ['恍', 'huǎng', '恍然'],
+      ['然', 'rán', '忽然'],
+    ],
+    下册: [
+      ['峻', 'jùn', '险峻'],
+      ['险', 'xiǎn', '危险'],
+      ['峭', 'qiào', '陡峭'],
+      ['陡', 'dǒu', '陡峭'],
+      ['崎', 'qí', '崎岖'],
+      ['岖', 'qū', '崎岖'],
+      ['蜿', 'wān', '蜿蜒'],
+      ['蜒', 'yán', '蜿蜒'],
+      ['迤', 'yǐ', '逶迤'],
+      ['逦', 'lǐ', '迤逦'],
+      ['磅', 'páng', '磅礴'],
+      ['礴', 'bó', '磅礴'],
+    ],
+  },
+  6: {
+    上册: [
+      ['豁', 'huò', '豁达'],
+      ['达', 'dá', '豁达'],
+      ['旷', 'kuàng', '旷达'],
+      ['达', 'dá', '通达'],
+      ['潇', 'xiāo', '潇洒'],
+      ['洒', 'sǎ', '潇洒'],
+      ['倜', 'tì', '倜傥'],
+      ['傥', 'tǎng', '倜傥'],
+      ['儒', 'rú', '儒雅'],
+      ['雅', 'yǎ', '文雅'],
+      ['庄', 'zhuāng', '庄重'],
+      ['重', 'zhòng', '庄重'],
+    ],
+    下册: [
+      ['鉴', 'jiàn', '鉴赏'],
+      ['赏', 'shǎng', '欣赏'],
+      ['品', 'pǐn', '品味'],
+      ['味', 'wèi', '回味'],
+      ['揣', 'chuǎi', '揣摩'],
+      ['摩', 'mó', '揣摩'],
+      ['体', 'tǐ', '体会'],
+      ['会', 'huì', '领会'],
+      ['领', 'lǐng', '领悟'],
+      ['悟', 'wù', '醒悟'],
+      ['醒', 'xǐng', '清醒'],
+      ['悟', 'wù', '觉悟'],
+    ],
+  },
+}
+
+function mergeExtraChars() {
+  for (const [g, vols] of Object.entries(EXTRA_CN_CHARS)) {
+    if (!CN_CHARS[g]) CN_CHARS[g] = {}
+    for (const [vol, rows] of Object.entries(vols)) {
+      CN_CHARS[g][vol] = [...(CN_CHARS[g][vol] || []), ...rows]
+    }
+  }
+}
+mergeExtraChars()
 
 // Common lookalike distractors by shared components / similar pinyin feel
 const EXTRA_DISTRACTORS = '明朋晶冒华画话田甜添树书数属岛乌鸣春夏秋冬风雨雪云'
@@ -665,9 +872,15 @@ function buildMathBank() {
   add('ma-3d-u-1', 3, '下册', 'math.unit.length', '1 米 = ? 厘米', ['100', '10', '1000', '1'], '100', '长度换算', 'door', ['单位'])
   add('ma-3d-u-2', 3, '下册', 'math.unit.length', '1 千米 = ? 米', ['1000', '100', '10', '10000'], '1000', '千米到米', 'door', ['单位'])
   add('ma-3d-u-3', 3, '下册', 'math.unit.length', '30 厘米 = ? 毫米', ['300', '3', '30', '3000'], '300', '1cm=10mm', 'bridge', ['单位'])
+  add('ma-3d-u-4', 3, '下册', 'math.unit.length', '2 千米 = ? 米', ['2000', '200', '20', '1000'], '2000', '×1000', 'bridge', ['单位'])
+  add('ma-3d-u-5', 3, '下册', 'math.unit.length', '500 厘米 = ? 米', ['5', '50', '0.5', '500'], '5', '÷100', 'door', ['单位'])
+  add('ma-3d-u-6', 3, '下册', 'math.unit.length', '8 毫米 = ? 厘米', ['0.8', '8', '80', '0.08'], '0.8', '÷10', 'monster', ['单位'])
   add('ma-3d-p-1', 3, '下册', 'math.peri.rect', '长 5cm、宽 3cm 的长方形周长？', ['16', '15', '8', '30'], '16', '(5+3)×2', 'bridge', ['几何', '周长'])
   add('ma-3d-p-2', 3, '下册', 'math.peri.rect', '边长 6cm 的正方形周长？', ['24', '36', '12', '18'], '24', '6×4', 'bridge', ['几何', '周长'])
   add('ma-3d-p-3', 3, '下册', 'math.peri.rect', '长 10、宽 4 的长方形周长？', ['28', '40', '14', '20'], '28', '(10+4)×2', 'monster', ['几何', '周长'])
+  add('ma-3d-p-4', 3, '下册', 'math.peri.rect', '长 7、宽 5 的长方形周长？', ['24', '35', '12', '30'], '24', '(7+5)×2', 'bridge', ['几何', '周长'])
+  add('ma-3d-p-5', 3, '下册', 'math.peri.rect', '边长 9 的正方形周长？', ['36', '81', '18', '27'], '36', '9×4', 'door', ['几何', '周长'])
+  add('ma-3d-p-6', 3, '下册', 'math.peri.rect', '周长 20 的正方形边长？', ['5', '10', '4', '20'], '5', '÷4', 'monster', ['几何', '周长'])
 
   // G4
   add('ma-4u-ln-1', 4, '上册', 'math.large.number', '十万写作？', ['100000', '10000', '1000', '1000000'], '100000', '5 个 0', 'door', ['大数'])
@@ -676,9 +889,14 @@ function buildMathBank() {
   add('ma-4u-a-1', 4, '上册', 'math.area.rect', '长 8cm、宽 5cm 长方形面积？', ['40', '26', '13', '80'], '40', '长×宽', 'bridge', ['几何', '面积'])
   add('ma-4u-a-2', 4, '上册', 'math.area.rect', '边长 7cm 正方形面积？', ['49', '28', '14', '21'], '49', '边×边', 'bridge', ['几何', '面积'])
   add('ma-4u-a-3', 4, '上册', 'math.area.rect', '长 12、宽 3 的面积？', ['36', '30', '15', '48'], '36', '12×3', 'monster', ['几何', '面积'])
+  add('ma-4u-a-4', 4, '上册', 'math.area.rect', '长 9、宽 6 的面积？', ['54', '30', '15', '45'], '54', '9×6', 'bridge', ['几何', '面积'])
+  add('ma-4u-a-5', 4, '上册', 'math.area.rect', '边长 8 正方形面积？', ['64', '32', '16', '48'], '64', '8×8', 'door', ['几何', '面积'])
+  add('ma-4u-a-6', 4, '上册', 'math.area.rect', '面积 36、宽 4，长是？', ['9', '8', '6', '12'], '9', '面积÷宽', 'monster', ['几何', '面积'])
   add('ma-4d-m-1', 4, '下册', 'math.unit.mass', '1 千克 = ? 克', ['1000', '100', '10', '500'], '1000', '质量换算', 'door', ['单位'])
   add('ma-4d-m-2', 4, '下册', 'math.unit.mass', '1 吨 = ? 千克', ['1000', '100', '10', '10000'], '1000', '吨到千克', 'door', ['单位'])
   add('ma-4d-m-3', 4, '下册', 'math.unit.mass', '2500 克 = ? 千克', ['2.5', '25', '0.25', '250'], '2.5', '÷1000', 'bridge', ['单位'])
+  add('ma-4d-m-4', 4, '下册', 'math.unit.mass', '3 千克 = ? 克', ['3000', '300', '30', '1500'], '3000', '×1000', 'bridge', ['单位'])
+  add('ma-4d-m-5', 4, '下册', 'math.unit.mass', '0.5 吨 = ? 千克', ['500', '50', '5', '5000'], '500', '×1000', 'door', ['单位'])
   for (const [expr, ans, distractors, hint] of [
     ['24 ÷ 3 + 5', 13, [11, 15, 8], '先乘除'],
     ['6 × (3 + 2)', 30, [18, 12, 36], '先算括号'],
@@ -693,16 +911,40 @@ function buildMathBank() {
   add('ma-5u-f-2', 5, '上册', 'math.fraction.ops', '3/5 − 1/5 = ?', ['2/5', '4/5', '3/10', '1/5'], '2/5', '同分母相减', 'bridge', ['分数'])
   add('ma-5u-f-3', 5, '上册', 'math.fraction.ops', '1/3 × 3 = ?', ['1', '1/9', '3', '2/3'], '1', '分数乘整数', 'door', ['分数'])
   add('ma-5u-f-4', 5, '上册', 'math.fraction.ops', '2/3 ÷ 2 = ?', ['1/3', '4/3', '1', '2/6'], '1/3', '除以整数', 'monster', ['分数'])
+  // 异分母 + 乘除加厚
+  add('ma-5u-f-5', 5, '上册', 'math.fraction.ops', '1/3 + 1/6 = ?', ['1/2', '2/9', '1/9', '2/3'], '1/2', '通分到 6', 'bridge', ['分数'])
+  add('ma-5u-f-6', 5, '上册', 'math.fraction.ops', '5/6 − 1/3 = ?', ['1/2', '4/3', '4/6', '2/3'], '1/2', '1/3=2/6', 'bridge', ['分数'])
+  add('ma-5u-f-7', 5, '上册', 'math.fraction.ops', '2/5 + 1/10 = ?', ['1/2', '3/15', '3/10', '2/10'], '1/2', '通分到 10', 'door', ['分数'])
+  add('ma-5u-f-8', 5, '上册', 'math.fraction.ops', '3/4 − 1/2 = ?', ['1/4', '1/2', '2/4', '5/4'], '1/4', '1/2=2/4', 'door', ['分数'])
+  add('ma-5u-f-9', 5, '上册', 'math.fraction.ops', '2/3 × 3/4 = ?', ['1/2', '6/12', '5/7', '8/9'], '1/2', '约分后相乘', 'monster', ['分数'])
+  add('ma-5u-f-10', 5, '上册', 'math.fraction.ops', '3/4 ÷ 1/2 = ?', ['3/2', '3/8', '1/2', '2/3'], '3/2', '×倒数', 'monster', ['分数'])
+  add('ma-5u-f-11', 5, '上册', 'math.fraction.ops', '步骤：算 1/2+1/3，先通分到？', ['6', '5', '2', '3'], '6', '最小公倍数', 'door', ['分数', '步骤'])
+  add('ma-5u-f-12', 5, '上册', 'math.fraction.ops', '步骤：3/5÷3，等于？', ['1/5', '9/5', '3/15', '1'], '1/5', '÷整数=×1/整数', 'bridge', ['分数', '步骤'])
   add('ma-5u-d-1', 5, '上册', 'math.decimal.ops', '1.5 + 2.3 = ?', ['3.8', '3.5', '4.8', '2.8'], '3.8', '小数加法', 'bridge', ['小数'])
   add('ma-5u-d-2', 5, '上册', 'math.decimal.ops', '4.6 − 1.2 = ?', ['3.4', '3.8', '5.8', '2.4'], '3.4', '小数减法', 'bridge', ['小数'])
   add('ma-5u-d-3', 5, '上册', 'math.decimal.ops', '1.2 × 3 = ?', ['3.6', '1.5', '4.2', '2.4'], '3.6', '小数乘法', 'door', ['小数'])
   add('ma-5u-d-4', 5, '上册', 'math.decimal.ops', '4.8 ÷ 2 = ?', ['2.4', '2.8', '1.4', '3.4'], '2.4', '小数除法', 'monster', ['小数'])
+  add('ma-5u-d-5', 5, '上册', 'math.decimal.ops', '2.75 + 1.25 = ?', ['4', '3.9', '4.1', '3.5'], '4', '对齐小数点', 'bridge', ['小数'])
+  add('ma-5u-d-6', 5, '上册', 'math.decimal.ops', '5.6 − 2.85 = ?', ['2.75', '3.75', '2.85', '3.25'], '2.75', '小数退位', 'bridge', ['小数'])
+  add('ma-5u-d-7', 5, '上册', 'math.decimal.ops', '0.25 × 4 = ?', ['1', '0.1', '2', '0.5'], '1', '小数×整数', 'door', ['小数'])
+  add('ma-5u-d-8', 5, '上册', 'math.decimal.ops', '3.6 ÷ 0.4 = ?', ['9', '0.9', '1.4', '8'], '9', '除数小数移点', 'monster', ['小数'])
+  add('ma-5u-d-9', 5, '上册', 'math.decimal.ops', '步骤：1.2×0.5，先算 12×5 再点几位？', ['2', '1', '0', '3'], '2', '小数位数相加', 'door', ['小数', '步骤'])
   add('ma-5d-t-1', 5, '下册', 'math.area.tri', '底 8、高 5 的三角形面积？', ['20', '40', '13', '25'], '20', '底×高÷2', 'bridge', ['几何', '面积'])
   add('ma-5d-t-2', 5, '下册', 'math.area.tri', '底 10、高 6 的三角形面积？', ['30', '60', '16', '36'], '30', '10×6÷2', 'bridge', ['几何', '面积'])
   add('ma-5d-t-3', 5, '下册', 'math.area.tri', '底 7、高 4 的三角形面积？', ['14', '28', '11', '21'], '14', '7×4÷2', 'door', ['几何', '面积'])
+  add('ma-5d-t-4', 5, '下册', 'math.area.tri', '底 12、高 5 的三角形面积？', ['30', '60', '17', '24'], '30', '12×5÷2', 'monster', ['几何', '面积'])
+  // 组合图形面积
+  add('ma-5d-comp-1', 5, '下册', 'math.area.composite', '大正方形边长 6，挖去边长 2 小正方形，剩余面积？', ['32', '36', '4', '28'], '32', '36−4', 'bridge', ['几何', '面积', '组合'])
+  add('ma-5d-comp-2', 5, '下册', 'math.area.composite', '长 10 宽 6 的长方形，中间挖掉底 4 高 3 的三角形，剩余？', ['54', '60', '6', '48'], '54', '60−6', 'bridge', ['几何', '面积', '组合'])
+  add('ma-5d-comp-3', 5, '下册', 'math.area.composite', '两个边长 5 的正方形拼成长方形，面积？', ['50', '25', '20', '100'], '50', '25+25', 'door', ['几何', '面积', '组合'])
+  add('ma-5d-comp-4', 5, '下册', 'math.area.composite', 'L 形：大长方形 8×6 去掉 3×2 小长方形？', ['42', '48', '6', '36'], '42', '48−6', 'monster', ['几何', '面积', '组合'])
+  add('ma-5d-comp-5', 5, '下册', 'math.area.composite', '长 9 宽 4 外框，内空长 5 宽 2，边框面积？', ['26', '36', '10', '18'], '26', '36−10', 'door', ['几何', '面积', '组合'])
+  add('ma-5d-comp-6', 5, '下册', 'math.area.composite', '梯形可拆成矩形+三角形时，先算哪部分都行，关键是？', ['不重复不遗漏', '只算三角形', '只算圆', '不用公式'], '不重复不遗漏', '组合策略', 'bridge', ['几何', '面积', '组合'])
   add('ma-5d-time-1', 5, '下册', 'math.unit.time', '1 小时 = ? 分钟', ['60', '100', '24', '30'], '60', '时间换算', 'door', ['单位'])
   add('ma-5d-time-2', 5, '下册', 'math.unit.time', '2 分钟 = ? 秒', ['120', '60', '200', '24'], '120', '1分=60秒', 'bridge', ['单位'])
   add('ma-5d-time-3', 5, '下册', 'math.unit.time', '90 分钟 = ? 小时', ['1.5', '9', '0.9', '15'], '1.5', '÷60', 'monster', ['单位'])
+  add('ma-5d-time-4', 5, '下册', 'math.unit.time', '3 小时 = ? 分钟', ['180', '60', '90', '120'], '180', '×60', 'bridge', ['单位'])
+  add('ma-5d-time-5', 5, '下册', 'math.unit.time', '150 秒 = ? 分钟', ['2.5', '15', '1.5', '25'], '2.5', '÷60', 'door', ['单位'])
 
   // G6
   add('ma-6u-p-1', 6, '上册', 'math.percent', '1/2 = ?%', ['50%', '20%', '25%', '12%'], '50%', '百分数', 'door', ['百分数'])
@@ -751,6 +993,8 @@ function buildEnglishBank() {
       ['「再见」', 'goodbye', ['goodbye', 'hello', 'please', 'yes'], '道别'],
       ['「谢谢」', 'thank you', ['thank you', 'sorry', 'hello', 'no'], '礼貌'],
       ['「对不起」', 'sorry', ['sorry', 'hello', 'great', 'ok'], '道歉'],
+      ['「请」', 'please', ['please', 'thank', 'hello', 'bye'], '礼貌'],
+      ['「是的」', 'yes', ['yes', 'no', 'ok', 'hi'], '肯定'],
     ]],
     [1, '全一册', 'en.word.color', [
       ['红色', 'red', ['red', 'blue', 'green', 'black'], '颜色'],
@@ -759,6 +1003,8 @@ function buildEnglishBank() {
       ['黄色', 'yellow', ['yellow', 'purple', 'red', 'gray'], '颜色'],
       ['黑色', 'black', ['black', 'white', 'blue', 'green'], '颜色'],
       ['白色', 'white', ['white', 'black', 'red', 'yellow'], '颜色'],
+      ['粉色', 'pink', ['pink', 'purple', 'brown', 'orange'], '颜色'],
+      ['橙色', 'orange', ['orange', 'apple', 'brown', 'green'], '颜色'],
     ]],
     [2, '全一册', 'en.word.number', [
       ['一', 'one', ['one', 'two', 'ten', 'zero'], '数字'],
@@ -767,6 +1013,9 @@ function buildEnglishBank() {
       ['十', 'ten', ['ten', 'two', 'twelve', 'twenty'], '数字'],
       ['二十', 'twenty', ['twenty', 'twelve', 'two', 'ten'], '数字'],
       ['七', 'seven', ['seven', 'six', 'eleven', 'seventeen'], '数字'],
+      ['三', 'three', ['three', 'tree', 'free', 'thirteen'], '数字'],
+      ['八', 'eight', ['eight', 'eat', 'night', 'eighteen'], '数字'],
+      ['十二', 'twelve', ['twelve', 'twenty', 'two', 'ten'], '数字'],
     ]],
     [2, '全一册', 'en.word.animal', [
       ['猫', 'cat', ['cat', 'cap', 'car', 'cut'], '动物'],
@@ -775,6 +1024,8 @@ function buildEnglishBank() {
       ['鱼', 'fish', ['fish', 'frog', 'fox', 'five'], '动物'],
       ['兔子', 'rabbit', ['rabbit', 'robot', 'ruler', 'river'], '动物'],
       ['熊猫', 'panda', ['panda', 'pen', 'pencil', 'pink'], '动物'],
+      ['老虎', 'tiger', ['tiger', 'lion', 'bear', 'wolf'], '动物'],
+      ['猴子', 'monkey', ['monkey', 'money', 'mouse', 'donkey'], '动物'],
     ]],
     [3, '上册', 'en.word.school', [
       ['铅笔', 'pencil', ['pencil', 'pen', 'book', 'bag'], '学校用品'],
@@ -783,6 +1034,8 @@ function buildEnglishBank() {
       ['尺子', 'ruler', ['ruler', 'eraser', 'crayon', 'glue'], '学校用品'],
       ['书桌', 'desk', ['desk', 'chair', 'door', 'floor'], '学校用品'],
       ['书', 'book', ['book', 'look', 'cook', 'hook'], '学校用品'],
+      ['蜡笔', 'crayon', ['crayon', 'pen', 'chalk', 'brush'], '学校用品'],
+      ['胶水', 'glue', ['glue', 'glass', 'grass', 'blue'], '学校用品'],
     ]],
     [3, '下册', 'en.word.body', [
       ['头', 'head', ['head', 'hand', 'foot', 'eye'], '身体'],
@@ -799,6 +1052,8 @@ function buildEnglishBank() {
       ['姐妹', 'sister', ['sister', 'brother', 'daughter', 'son'], '家庭'],
       ['爷爷', 'grandpa', ['grandpa', 'grandma', 'uncle', 'aunt'], '家庭'],
       ['朋友', 'friend', ['friend', 'family', 'father', 'front'], '人际'],
+      ['奶奶', 'grandma', ['grandma', 'grandpa', 'mother', 'aunt'], '家庭'],
+      ['叔叔', 'uncle', ['uncle', 'aunt', 'cousin', 'nephew'], '家庭'],
     ]],
     [4, '上册', 'en.word.food', [
       ['苹果', 'apple', ['apple', 'orange', 'banana', 'pear'], '食物'],
@@ -807,6 +1062,9 @@ function buildEnglishBank() {
       ['米饭', 'rice', ['rice', 'noodles', 'soup', 'cake'], '食物'],
       ['水', 'water', ['water', 'milk', 'juice', 'coffee'], '饮料'],
       ['鸡蛋', 'egg', ['egg', 'meat', 'fish', 'bread'], '食物'],
+      ['香蕉', 'banana', ['banana', 'apple', 'grape', 'peach'], '食物'],
+      ['果汁', 'juice', ['juice', 'milk', 'soup', 'tea'], '饮料'],
+      ['面条', 'noodles', ['noodles', 'rice', 'bread', 'cake'], '食物'],
     ]],
     [4, '下册', 'en.word.time', [
       ['早上', 'morning', ['morning', 'evening', 'night', 'noon'], '时间'],
@@ -815,6 +1073,8 @@ function buildEnglishBank() {
       ['明天', 'tomorrow', ['tomorrow', 'today', 'tonight', 'yesterday'], '时间'],
       ['钟', 'clock', ['clock', 'watch', 'time', 'hour'], '时间'],
       ['小时', 'hour', ['hour', 'minute', 'second', 'day'], '时间'],
+      ['分钟', 'minute', ['minute', 'hour', 'second', 'week'], '时间'],
+      ['昨天', 'yesterday', ['yesterday', 'today', 'tomorrow', 'tonight'], '时间'],
     ]],
     [4, '下册', 'en.word.place', [
       ['学校', 'school', ['school', 'home', 'park', 'zoo'], '地点'],
@@ -823,6 +1083,8 @@ function buildEnglishBank() {
       ['动物园', 'zoo', ['zoo', 'park', 'farm', 'shop'], '地点'],
       ['商店', 'shop', ['shop', 'ship', 'stop', 'sport'], '地点'],
       ['图书馆', 'library', ['library', 'lab', 'classroom', 'office'], '地点'],
+      ['医院', 'hospital', ['hospital', 'hotel', 'museum', 'station'], '地点'],
+      ['电影院', 'cinema', ['cinema', 'museum', 'market', 'garden'], '地点'],
     ]],
     [5, '上册', 'en.word.weather', [
       ['晴天', 'sunny', ['sunny', 'rainy', 'windy', 'cloudy'], '天气'],
@@ -831,12 +1093,18 @@ function buildEnglishBank() {
       ['多云', 'cloudy', ['cloudy', 'clear', 'cold', 'cool'], '天气'],
       ['下雪', 'snowy', ['snowy', 'sunny', 'rainy', 'foggy'], '天气'],
       ['热', 'hot', ['hot', 'cold', 'warm', 'cool'], '天气'],
+      ['冷', 'cold', ['cold', 'cool', 'hot', 'warm'], '天气'],
+      ['暖和', 'warm', ['warm', 'cool', 'hot', 'cold'], '天气'],
     ]],
     [5, '下册', 'en.phrase.g5', [
       ['「起床」', 'get up', ['get up', 'go to bed', 'sit down', 'stand up'], '短语'],
       ['「去上学」', 'go to school', ['go to school', 'go home', 'go shopping', 'go swimming'], '短语'],
       ['「做作业」', 'do homework', ['do homework', 'do sports', 'have lunch', 'watch TV'], '短语'],
       ['「看电影」', 'watch a movie', ['watch a movie', 'read a book', 'play football', 'draw a picture'], '短语'],
+      ['「吃午饭」', 'have lunch', ['have lunch', 'have dinner', 'go home', 'get up'], '短语'],
+      ['「踢足球」', 'play football', ['play football', 'play piano', 'watch TV', 'read books'], '短语'],
+      ['「听音乐」', 'listen to music', ['listen to music', 'look at me', 'turn left', 'come here'], '短语'],
+      ['「睡觉」', 'go to bed', ['go to bed', 'get up', 'wake up', 'sit down'], '短语'],
     ]],
     [6, '上册', 'en.word.travel', [
       ['公共汽车', 'bus', ['bus', 'car', 'bike', 'train'], '交通'],
@@ -873,6 +1141,9 @@ function buildEnglishBank() {
     enItem('en-g-3d-1', 3, '下册', 'en.phrase.g3', '「Stand up」意思？', ['起立', '坐下', '闭嘴', '快跑'], '起立', '课堂指令', 'door', undefined, ['短语']),
     enItem('en-g-3d-2', 3, '下册', 'en.phrase.g3', '「Sit down」意思？', ['坐下', '起立', '过来', '安静'], '坐下', '课堂指令', 'door', undefined, ['短语']),
     enItem('en-g-3d-3', 3, '下册', 'en.phrase.g3', '拖词：打开书', ['Open', 'your', 'book'], 'Open|your|book', '指令', 'bridge', 'drag', ['短语']),
+    enItem('en-g-3d-4', 3, '下册', 'en.phrase.g3', '「Come here」意思？', ['到这里来', '走开', '坐下', '举手'], '到这里来', '课堂指令', 'door', undefined, ['短语']),
+    enItem('en-g-3d-5', 3, '下册', 'en.phrase.g3', '「Be quiet」意思？', ['安静', '大声', '快跑', '坐下'], '安静', '课堂指令', 'monster', undefined, ['短语']),
+    enItem('en-g-3d-6', 3, '下册', 'en.phrase.g3', '拖词：关上窗', ['Close', 'the', 'window'], 'Close|the|window', '指令', 'bridge', 'drag', ['短语']),
     enItem('en-g-5u-1', 5, '上册', 'en.grammar.ing', 'I am ____ (read) a book.', ['reading', 'read', 'reads', 'readed'], 'reading', 'be + V-ing', 'door', undefined, ['语法']),
     enItem('en-g-5u-2', 5, '上册', 'en.grammar.ing', 'They are ____ (play) football.', ['playing', 'play', 'plays', 'played'], 'playing', '现在进行时', 'bridge', undefined, ['语法']),
     enItem('en-g-5u-3', 5, '上册', 'en.grammar.ing', '拖词：她正在唱歌', ['She', 'is', 'singing'], 'She|is|singing', 'ing', 'bridge', 'drag', ['语法']),
@@ -886,6 +1157,12 @@ function buildEnglishBank() {
     enItem('en-g-6d-1', 6, '下册', 'en.phrase.g6', '「Nice to meet you」用于？', ['初次见面', '道别睡觉', '点餐', '问路'], '初次见面', '社交', 'door', undefined, ['短语']),
     enItem('en-g-6d-2', 6, '下册', 'en.phrase.g6', '「How are you?」常见回答？', ["I'm fine", 'I am 10', 'Yes, I can', 'It is a pen'], "I'm fine", '问候应答', 'door', undefined, ['短语']),
     enItem('en-g-6d-3', 6, '下册', 'en.phrase.g6', '拖词：很高兴见到你', ['Nice', 'to', 'meet', 'you'], 'Nice|to|meet|you', '短语', 'bridge', 'drag', ['短语']),
+    enItem('en-g-6d-4', 6, '下册', 'en.phrase.g6', '「See you later」意思？', ['回头见', '早上好', '对不起', '没关系'], '回头见', '道别', 'door', undefined, ['短语']),
+    enItem('en-g-6d-5', 6, '下册', 'en.phrase.g6', '「Take care」常用于？', ['道别关心', '点菜', '问路', '报数'], '道别关心', '社交', 'monster', undefined, ['短语']),
+    enItem('en-g-6d-6', 6, '下册', 'en.phrase.g6', '「What a nice day!」表达？', ['感叹天气真好', '询问时间', '自我介绍', '拒绝邀请'], '感叹天气真好', '感叹句', 'door', undefined, ['短语']),
+    enItem('en-g-6d-7', 6, '下册', 'en.phrase.g6', '拖词：祝你愉快', ['Have', 'a', 'nice', 'day'], 'Have|a|nice|day', '祝福语', 'bridge', 'drag', ['短语']),
+    enItem('en-g-6d-8', 6, '下册', 'en.phrase.g6', '「Of course」接近？', ['当然', '从不', '也许不', '绝对不'], '当然', '肯定应答', 'door', undefined, ['短语']),
+    enItem('en-g-6d-9', 6, '下册', 'en.phrase.g6', '「No problem」意思？', ['没问题', '很麻烦', '不知道', '再见'], '没问题', '回应请求', 'monster', undefined, ['短语']),
   ]
   items.push(...grammar)
   return items

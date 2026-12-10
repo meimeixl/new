@@ -1,5 +1,5 @@
-import type { BankItem, Level } from '../../types'
-import { chunkIntoLevels, gradeLabel, sortBank } from '../pack'
+import type { Level } from '../../types'
+import { chunkIntoLevels, gradeLabel } from '../pack'
 import { CHINESE_BANK } from './bank'
 
 const TOPIC_HINT: Record<string, string> = {
@@ -22,31 +22,11 @@ function topicTitle(knowledgeId: string): string {
 }
 
 /**
- * 生字词表可很大：结构保留全量 CHINESE_BANK，
- * 关卡按「年级×册次×知识点」抽样（每节点最多 maxPerNode 题），保证短关可玩。
+ * 本轮：词表全部进关（按册次切短关）。
+ * 单关仍 3 题；路径变长但 ADHD 友好（每关短）。
  */
-function sampleForLevels(bank: BankItem[], maxPerNode = 6): BankItem[] {
-  const sorted = sortBank(bank)
-  const groups = new Map<string, BankItem[]>()
-  for (const item of sorted) {
-    const key = `${item.grade}|${item.volume}|${item.knowledgeId}`
-    const list = groups.get(key) ?? []
-    list.push(item)
-    groups.set(key, list)
-  }
-  const picked: BankItem[] = []
-  for (const list of groups.values()) {
-    // 生字节点抽样；词语/古诗等本身较少则尽量全收
-    const isChar = list[0]?.knowledgeId.includes('.char.')
-    const limit = isChar ? maxPerNode : Math.max(maxPerNode, list.length)
-    picked.push(...list.slice(0, limit))
-  }
-  return picked
-}
-
 export function buildChineseLevels(): Level[] {
-  const sampled = sampleForLevels(CHINESE_BANK, 6)
-  return chunkIntoLevels('chinese', sampled, {
+  return chunkIntoLevels('chinese', CHINESE_BANK, {
     idPrefix: 'cn',
     book: '人教版语文',
     size: 3,
@@ -66,12 +46,11 @@ export function buildChineseLevels(): Level[] {
   })
 }
 
-/** 词表规模 vs 已进关规模（缺口补全用） */
+/** 词表规模 vs 已进关规模 */
 export function chineseCoverageMeta() {
-  const sampled = sampleForLevels(CHINESE_BANK, 6)
   return {
     bankSize: CHINESE_BANK.length,
-    inLevels: sampled.length,
-    reservedForNextPass: CHINESE_BANK.length - sampled.length,
+    inLevels: CHINESE_BANK.length,
+    reservedForNextPass: 0,
   }
 }

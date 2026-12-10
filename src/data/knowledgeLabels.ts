@@ -27,4 +27,5 @@ export const KNOWLEDGE_LABELS: Record<string, string> = {
   'math.fraction': '分数意义',
   'math.decimal': '小数加减',
   'math.unit': '长度单位',
+  'math.area.composite': '组合图形面积',
 }

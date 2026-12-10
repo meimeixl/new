@@ -13,6 +13,7 @@ const TOPIC_HINT: Record<string, string> = {
   'math.unit': '单位换算',
   'math.peri': '周长关',
   'math.area': '面积关',
+  'math.area.composite': '组合面积',
   'math.large': '大数坡',
   'math.ops': '四则关',
   'math.fraction': '分数谷',
@@ -23,8 +24,9 @@ const TOPIC_HINT: Record<string, string> = {
 }
 
 function topicTitle(knowledgeId: string): string {
-  for (const [prefix, label] of Object.entries(TOPIC_HINT)) {
-    if (knowledgeId.startsWith(prefix)) return label
+  const entries = Object.entries(TOPIC_HINT).sort((a, b) => b[0].length - a[0].length)
+  for (const [prefix, label] of entries) {
+    if (knowledgeId.startsWith(prefix) || knowledgeId === prefix) return label
   }
   return '算术关'
 }

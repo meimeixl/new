@@ -26,7 +26,7 @@ export const CURRICULUM_CATALOG: CurriculumNode[] = [
   node('cn', 6, '上册', 'cn.summary.g6u', '六年级上 · 综合', '修辞 · 关联 · 成语'),
   node('cn', 6, '上册', 'cn.poem.g6', '六年级 · 古诗', '诗句填空/大意'),
   node('cn', 6, '下册', 'cn.summary.g6d', '六年级下 · 综合', '全学段综合运用'),
-  node('cn', 6, '下册', 'cn.char.g6d', '六年级下 · 生字词语', '总复习字词', 'stub'),
+  node('cn', 6, '下册', 'cn.char.g6d', '六年级下 · 生字词语', '总复习字词'),
 
   // —— 数学 ——
   node('ma', 1, '上册', 'math.add.within20', '一上 · 20 以内加', '整数加法'),
@@ -48,6 +48,7 @@ export const CURRICULUM_CATALOG: CurriculumNode[] = [
   node('ma', 5, '上册', 'math.fraction.ops', '五上 · 分数运算', '分数加减乘除'),
   node('ma', 5, '上册', 'math.decimal.ops', '五上 · 小数运算', '小数加减乘除'),
   node('ma', 5, '下册', 'math.area.tri', '五下 · 三角形面积', '三角形面积'),
+  node('ma', 5, '下册', 'math.area.composite', '五下 · 组合图形面积', '挖补/拼接不规则面积'),
   node('ma', 5, '下册', 'math.unit.time', '五下 · 时间单位', '时分秒换算'),
   node('ma', 6, '上册', 'math.percent', '六上 · 百分数', '百分数意义与换算'),
   node('ma', 6, '上册', 'math.area.circle', '六上 · 圆', '圆周长与面积'),
@@ -74,7 +75,7 @@ export const CURRICULUM_CATALOG: CurriculumNode[] = [
   node('en', 6, '上册', 'en.grammar.past', '六上 · 过去时', '一般过去时'),
   node('en', 6, '上册', 'en.word.travel', '六上 · 出行', '交通与出行词'),
   node('en', 6, '下册', 'en.word.basic', '六下 · 综合词汇', '日常基础词复习'),
-  node('en', 6, '下册', 'en.phrase.g6', '六下 · 综合短语', '跨单元短语', 'stub'),
+  node('en', 6, '下册', 'en.phrase.g6', '六下 · 综合短语', '跨单元短语'),
 ]
 
 function node(
