@@ -920,6 +920,10 @@ function buildMathBank() {
   add('ma-5u-f-10', 5, '上册', 'math.fraction.ops', '3/4 ÷ 1/2 = ?', ['3/2', '3/8', '1/2', '2/3'], '3/2', '×倒数', 'monster', ['分数'])
   add('ma-5u-f-11', 5, '上册', 'math.fraction.ops', '步骤：算 1/2+1/3，先通分到？', ['6', '5', '2', '3'], '6', '最小公倍数', 'door', ['分数', '步骤'])
   add('ma-5u-f-12', 5, '上册', 'math.fraction.ops', '步骤：3/5÷3，等于？', ['1/5', '9/5', '3/15', '1'], '1/5', '÷整数=×1/整数', 'bridge', ['分数', '步骤'])
+  // 引擎可判分的「竖式中间结果」单步选择题（非真·多步竖式 UI）
+  add('ma-4d-v-1', 4, '下册', 'math.ops.int', '竖式想：24×3，个位 4×3 得？', ['12', '8', '7', '27'], '12', '个位乘积（进 1 到十位）', 'door', ['运算', '步骤'])
+  add('ma-4d-v-2', 4, '下册', 'math.ops.int', '竖式想：56+47，个位 6+7 写？', ['3', '13', '2', '10'], '3', '个位写 3 进 1', 'bridge', ['运算', '步骤'])
+  add('ma-4d-v-3', 4, '下册', 'math.ops.int', '竖式想：80−35，个位不够减先？', ['向十位借 1', '直接减', '改成加法', '去掉 0'], '向十位借 1', '退位减法关键步', 'monster', ['运算', '步骤'])
   add('ma-5u-d-1', 5, '上册', 'math.decimal.ops', '1.5 + 2.3 = ?', ['3.8', '3.5', '4.8', '2.8'], '3.8', '小数加法', 'bridge', ['小数'])
   add('ma-5u-d-2', 5, '上册', 'math.decimal.ops', '4.6 − 1.2 = ?', ['3.4', '3.8', '5.8', '2.4'], '3.4', '小数减法', 'bridge', ['小数'])
   add('ma-5u-d-3', 5, '上册', 'math.decimal.ops', '1.2 × 3 = ?', ['3.6', '1.5', '4.2', '2.4'], '3.6', '小数乘法', 'door', ['小数'])
@@ -1163,6 +1167,32 @@ function buildEnglishBank() {
     enItem('en-g-6d-7', 6, '下册', 'en.phrase.g6', '拖词：祝你愉快', ['Have', 'a', 'nice', 'day'], 'Have|a|nice|day', '祝福语', 'bridge', 'drag', ['短语']),
     enItem('en-g-6d-8', 6, '下册', 'en.phrase.g6', '「Of course」接近？', ['当然', '从不', '也许不', '绝对不'], '当然', '肯定应答', 'door', undefined, ['短语']),
     enItem('en-g-6d-9', 6, '下册', 'en.phrase.g6', '「No problem」意思？', ['没问题', '很麻烦', '不知道', '再见'], '没问题', '回应请求', 'monster', undefined, ['短语']),
+    // Pass-3：PEP G3–G6 短语加厚
+    enItem('en-g-3d-7', 3, '下册', 'en.phrase.g3', '「Look at me」意思？', ['看我', '走开', '坐下', '举手'], '看我', '课堂指令', 'door', undefined, ['短语']),
+    enItem('en-g-3d-8', 3, '下册', 'en.phrase.g3', '「Hands up」意思？', ['举手', '放下', '站好', '排队'], '举手', '课堂指令', 'door', undefined, ['短语']),
+    enItem('en-g-3d-9', 3, '下册', 'en.phrase.g3', '拖词：跟我读', ['Read', 'after', 'me'], 'Read|after|me', '跟读', 'bridge', 'drag', ['短语']),
+    enItem('en-g-3d-10', 3, '下册', 'en.phrase.g3', '「Good job」用于？', ['表扬做得好', '批评', '道别', '点名'], '表扬做得好', '鼓励', 'monster', undefined, ['短语']),
+    enItem('en-g-4-ph-1', 4, '上册', 'en.word.family', '「This is my mother.」在介绍？', ['家庭成员', '天气', '食物', '颜色'], '家庭成员', 'PEP 家庭主题', 'door', undefined, ['短语']),
+    enItem('en-g-4-ph-2', 4, '上册', 'en.word.food', '拖词：我想要苹果', ['I', 'want', 'an', 'apple'], 'I|want|an|apple', '点餐句型', 'bridge', 'drag', ['短语']),
+    enItem('en-g-4-ph-3', 4, '下册', 'en.word.time', '「What time is it?」问？', ['几点了', '你是谁', '在哪里', '天气如何'], '几点了', '时间问答', 'door', undefined, ['短语']),
+    enItem('en-g-4-ph-4', 4, '下册', 'en.word.time', '拖词：现在七点', ["It's", 'seven', "o'clock"], "It's|seven|o'clock", '整点', 'bridge', 'drag', ['短语']),
+    enItem('en-g-4-ph-5', 4, '下册', 'en.word.place', '「Where is the library?」问？', ['图书馆在哪', '几点上课', '吃什么', '谁是老师'], '图书馆在哪', '地点问路', 'monster', undefined, ['短语']),
+    enItem('en-g-4-ph-6', 4, '下册', 'en.word.place', '拖词：公园在学校附近', ['The', 'park', 'is', 'near', 'the', 'school'], 'The|park|is|near|the|school', '地点描述', 'bridge', 'drag', ['短语']),
+    enItem('en-g-5-ph-1', 5, '上册', 'en.word.weather', '「How is the weather?」问？', ['天气怎样', '你几岁', '去哪玩', '喜欢什么'], '天气怎样', '天气问答', 'door', undefined, ['短语']),
+    enItem('en-g-5-ph-2', 5, '上册', 'en.word.weather', '拖词：今天是晴天', ["It's", 'sunny', 'today'], "It's|sunny|today", '天气句', 'bridge', 'drag', ['短语']),
+    enItem('en-g-5-ph-3', 5, '上册', 'en.grammar.ing', '「What are you doing?」答句常用？', ["I'm reading", 'I am 10', 'Yes, I can', 'It is red'], "I'm reading", '进行时应答', 'door', undefined, ['短语', '语法']),
+    enItem('en-g-5-ph-4', 5, '下册', 'en.phrase.g5', '「Take a walk」意思？', ['散步', '跑步', '游泳', '睡觉'], '散步', '日常短语', 'door', undefined, ['短语']),
+    enItem('en-g-5-ph-5', 5, '下册', 'en.phrase.g5', '「Make a card」意思？', ['做卡片', '买卡片', '寄信', '画画'], '做卡片', '手工活动', 'monster', undefined, ['短语']),
+    enItem('en-g-5-ph-6', 5, '下册', 'en.phrase.g5', '拖词：我们去购物', ["Let's", 'go', 'shopping'], "Let's|go|shopping", '建议句', 'bridge', 'drag', ['短语']),
+    enItem('en-g-5-ph-7', 5, '下册', 'en.grammar.compare', '「Which is bigger?」在比较？', ['哪个更大', '哪个更快吃完', '谁更高兴', '什么颜色'], '哪个更大', '比较问答', 'door', undefined, ['短语', '语法']),
+    enItem('en-g-6-ph-1', 6, '上册', 'en.word.travel', '「How do you go to school?」问？', ['怎么上学', '几点起床', '喜欢什么科', '天气如何'], '怎么上学', '出行方式', 'door', undefined, ['短语']),
+    enItem('en-g-6-ph-2', 6, '上册', 'en.word.travel', '拖词：我乘公共汽车去', ['I', 'go', 'by', 'bus'], 'I|go|by|bus', 'by + 交通工具', 'bridge', 'drag', ['短语']),
+    enItem('en-g-6-ph-3', 6, '上册', 'en.grammar.past', '「Did you see him yesterday?」时态是？', ['一般过去时', '现在进行时', '一般将来时', '现在完成时'], '一般过去时', '过去时问句', 'door', undefined, ['短语', '语法']),
+    enItem('en-g-6-ph-4', 6, '下册', 'en.phrase.g6', '「Keep going」鼓励对方？', ['继续加油', '马上停下', '回家睡觉', '不要说话'], '继续加油', '鼓励语', 'door', undefined, ['短语']),
+    enItem('en-g-6-ph-5', 6, '下册', 'en.phrase.g6', '「Well done」意思接近？', ['做得好', '很糟糕', '没关系', '再见'], '做得好', '表扬', 'monster', undefined, ['短语']),
+    enItem('en-g-6-ph-6', 6, '下册', 'en.phrase.g6', '拖词：感谢你的帮助', ['Thank', 'you', 'for', 'your', 'help'], 'Thank|you|for|your|help', '感谢短语', 'bridge', 'drag', ['短语']),
+    enItem('en-g-6-ph-7', 6, '下册', 'en.phrase.g6', '「Looking forward to it」表示？', ['期待那件事', '讨厌那件事', '忘记那件事', '害怕那件事'], '期待那件事', '社交短语', 'door', undefined, ['短语']),
+    enItem('en-g-6-ph-8', 6, '下册', 'en.word.basic', '拖词：我喜欢学习英语', ['I', 'like', 'learning', 'English'], 'I|like|learning|English', '兴趣表达', 'bridge', 'drag', ['短语']),
   ]
   items.push(...grammar)
   return items
@@ -1194,21 +1224,19 @@ function emitBankTs(filePath, exportName, items) {
   fs.writeFileSync(filePath, src)
 }
 
-const chinese = buildChineseBank()
+// 语文生字改由 src/data/curriculum/chinese/primary-chars.json + charBank.ts 承载；本脚本只刷数/英。
 const math = buildMathBank()
 const english = buildEnglishBank()
 
-emitBankTs(out('chinese', 'bank.ts'), 'CHINESE_BANK', chinese)
 emitBankTs(out('math', 'bank.ts'), 'MATH_BANK', math)
 emitBankTs(out('english', 'bank.ts'), 'ENGLISH_BANK', english)
 
 console.log(
   JSON.stringify(
     {
-      chinese: chinese.length,
       math: math.length,
       english: english.length,
-      total: chinese.length + math.length + english.length,
+      note: 'chinese chars live in primary-chars.json',
     },
     null,
     2,
